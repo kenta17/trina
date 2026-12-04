@@ -1,0 +1,1984 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LOS CASTORES - Salteñas Bolivianas | Oruro</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        heading: ['Fredoka', 'sans-serif'],
+                    },
+                    colors: {
+                        saltenaOrange: '#f97316',
+                        saltenaDeep: '#c2410c',
+                        amberGlow: '#fbbf24',
+                        creamWarm: '#fff7ed',
+                        cocoaText: '#431407',
+                        roastedBrown: '#7c2d12',
+                        darkCoffee: '#270e05',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        html {
+            scroll-behavior: smooth;
+        }
+
+        /* Fondo vibrante en naranja intenso, dorado miel, ámbar y café cálido (sin celeste) */
+        body {
+            background-color: #f97316;
+            background-image:
+                radial-gradient(circle at 10% 12%, rgba(254, 240, 138, 0.72) 0%, transparent 38%),
+                radial-gradient(circle at 88% 14%, rgba(251, 146, 60, 0.85) 0%, transparent 42%),
+                radial-gradient(circle at 84% 82%, rgba(194, 65, 12, 0.65) 0%, transparent 44%),
+                radial-gradient(circle at 18% 84%, rgba(245, 158, 11, 0.75) 0%, transparent 42%),
+                linear-gradient(150deg, #ffedd5 0%, #fdba74 26%, #fb923c 58%, #ea580c 100%),
+                linear-gradient(rgba(124, 45, 18, 0.06) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(194, 65, 12, 0.06) 1px, transparent 1px);
+            background-size: 100% 100%, 100% 100%, 100% 100%, 100% 100%, 100% 100%, 44px 44px, 44px 44px;
+            color: #270e05;
+            overflow-x: hidden;
+        }
+
+        /* Animaciones del Castor Chef con Salteña al costado en Inicio */
+        @keyframes heroFloatTilt {
+            0%, 100% { transform: translateY(0px) rotate(-2deg) scale(1); }
+            25% { transform: translateY(-12px) rotate(1.5deg) scale(1.025); }
+            50% { transform: translateY(-18px) rotate(2.5deg) scale(1.04); }
+            75% { transform: translateY(-8px) rotate(-1deg) scale(1.015); }
+        }
+
+        @keyframes orbitSpin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        @keyframes auraPulse {
+            0%, 100% { opacity: 0.55; transform: scale(0.95); }
+            50% { opacity: 0.95; transform: scale(1.08); }
+        }
+
+        @keyframes sparkleTwinkle {
+            0%, 100% { opacity: 0.35; transform: scale(0.8); }
+            50% { opacity: 1; transform: scale(1.3); }
+        }
+
+        @keyframes saltenaSteam {
+            0%, 100% { transform: translateY(0px) scale(1); opacity: 0.7; }
+            50% { transform: translateY(-6px) scale(1.08); opacity: 1; }
+        }
+
+        .hero-beaver-anim {
+            animation: heroFloatTilt 5.5s ease-in-out infinite;
+            transform-origin: center bottom;
+            cursor: pointer;
+            transition: filter 0.3s ease;
+        }
+
+        .hero-beaver-anim:hover {
+            filter: drop-shadow(0 22px 36px rgba(124, 45, 18, 0.45));
+        }
+
+        .hero-orbit-ring {
+            animation: orbitSpin 18s linear infinite;
+            transform-origin: 210px 210px;
+        }
+
+        .hero-aura {
+            animation: auraPulse 3.6s ease-in-out infinite;
+            transform-origin: center;
+        }
+
+        .sparkle-dot {
+            animation: sparkleTwinkle 2.4s ease-in-out infinite;
+            transform-origin: center;
+        }
+
+        .steam-wobble {
+            animation: saltenaSteam 2.6s ease-in-out infinite;
+            transform-origin: center;
+        }
+
+        @keyframes burstPop {
+            0% { transform: translate(0, 0) scale(0.4); opacity: 1; }
+            100% { transform: translate(var(--tx), var(--ty)) scale(1.15); opacity: 0; }
+        }
+
+        .sprinkle-burst {
+            animation: burstPop 0.85s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+            pointer-events: none;
+        }
+
+        /* Tarjetas en tonos cálidos crema + naranja + café */
+        .castor-card {
+            background: linear-gradient(160deg, rgba(255, 251, 235, 0.97), rgba(254, 215, 170, 0.95));
+            border: 2px solid rgba(234, 88, 12, 0.42);
+            box-shadow: 0 14px 28px -10px rgba(67, 20, 7, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+            transition: transform 0.28s ease, border-color 0.28s ease, box-shadow 0.28s ease;
+        }
+
+        .castor-card:hover {
+            transform: translateY(-5px);
+            border-color: #c2410c;
+            box-shadow: 0 20px 36px -10px rgba(124, 45, 18, 0.38), inset 0 1px 0 rgba(255, 255, 255, 1);
+        }
+
+        .btn-saltena {
+            background: linear-gradient(135deg, #fb923c 0%, #ea580c 52%, #9a3412 100%);
+            color: #ffffff;
+            transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
+        }
+
+        .btn-saltena:hover {
+            filter: brightness(1.07);
+            transform: translateY(-2px);
+            box-shadow: 0 10px 22px -6px rgba(124, 45, 18, 0.55);
+        }
+
+        .nav-tab-btn {
+            transition: all 0.22s ease;
+        }
+
+        .nav-tab-active {
+            background: linear-gradient(135deg, #f97316 0%, #ea580c 55%, #9a3412 100%);
+            color: #ffffff !important;
+            box-shadow: 0 6px 16px -4px rgba(124, 45, 18, 0.5);
+        }
+
+        .tab-panel {
+            display: none;
+            animation: panelFade 0.32s ease-out;
+        }
+
+        .tab-panel.active {
+            display: block;
+        }
+
+        @keyframes panelFade {
+            from { opacity: 0; transform: translateY(8px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .custom-select {
+            background-color: #fff7ed;
+            border: 1.5px solid rgba(194, 65, 12, 0.45);
+            color: #270e05;
+        }
+
+        .custom-select:focus {
+            outline: none;
+            border-color: #ea580c;
+            box-shadow: 0 0 0 2px rgba(249, 115, 22, 0.28);
+        }
+
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #fed7aa;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #c2410c;
+            border-radius: 999px;
+        }
+    </style>
+</head>
+<body class="font-sans antialiased min-h-screen flex flex-col">
+
+    <!-- Notificación flotante -->
+    <div id="toast-notification" class="fixed bottom-5 right-5 z-50 transform translate-y-24 opacity-0 transition-all duration-300 pointer-events-none">
+        <div class="bg-darkCoffee border-2 border-amberGlow text-creamWarm px-5 py-3.5 rounded-2xl shadow-2xl flex items-center gap-3">
+            <div class="w-8 h-8 rounded-full bg-saltenaOrange/30 flex items-center justify-center text-amberGlow">
+                <i class="fa-solid fa-fire-flame-curved"></i>
+            </div>
+            <span id="toast-message" class="font-semibold text-sm">Producto agregado al carrito</span>
+        </div>
+    </div>
+
+    <!-- ========================================================= -->
+    <!-- ENCABEZADO SUPERIOR Y NAVEGACIÓN                          -->
+    <!-- ========================================================= -->
+    <header class="sticky top-0 z-40 bg-gradient-to-r from-orange-200/95 via-amber-100/95 to-orange-200/95 backdrop-blur-xl border-b-2 border-saltenaDeep/40 shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3">
+            <div class="flex flex-col md:flex-row items-center justify-between gap-3">
+                <!-- Izquierda: Logo LOS CASTORES -->
+                <div class="flex items-center gap-3.5 cursor-pointer group" onclick="switchTab('inicio')">
+                    <div class="w-13 h-13 sm:w-14 sm:h-14 rounded-2xl bg-gradient-to-br from-orange-200 via-amber-100 to-orange-300 border-2 border-roastedBrown shadow-md flex items-center justify-center p-1 group-hover:scale-105 transition-transform">
+                        <svg viewBox="0 0 80 80" class="w-11 h-11">
+                            <circle cx="40" cy="40" r="36" fill="none" stroke="#ea580c" stroke-width="1.8" stroke-dasharray="4 3" opacity="0.75"/>
+                            <!-- Orejas del castor -->
+                            <circle cx="23" cy="24" r="7" fill="#854d27" stroke="#431407" stroke-width="2"/>
+                            <circle cx="57" cy="24" r="7" fill="#854d27" stroke="#431407" stroke-width="2"/>
+                            <!-- Cabeza del castor -->
+                            <ellipse cx="40" cy="36" rx="18" ry="15" fill="#a16207" stroke="#431407" stroke-width="2"/>
+                            <!-- Gorro de chef -->
+                            <path d="M27 24 Q24 13 33 14 Q40 8 47 14 Q56 13 53 24 Z" fill="#ffffff" stroke="#431407" stroke-width="1.8"/>
+                            <!-- Ojos y hocico -->
+                            <circle cx="34" cy="35" r="2.2" fill="#270e05"/>
+                            <circle cx="46" cy="35" r="2.2" fill="#270e05"/>
+                            <ellipse cx="40" cy="41" rx="7" ry="5" fill="#fde68a"/>
+                            <ellipse cx="40" cy="39" rx="3" ry="2" fill="#431407"/>
+                            <!-- Dientes del castor -->
+                            <rect x="37.5" y="43" width="2.5" height="4" rx="0.8" fill="#ffffff" stroke="#431407" stroke-width="0.9"/>
+                            <rect x="40" y="43" width="2.5" height="4" rx="0.8" fill="#ffffff" stroke="#431407" stroke-width="0.9"/>
+                            <!-- Salteña dorada -->
+                            <path d="M21 60 Q40 44 59 60 Q57 68 40 68 Q23 68 21 60 Z" fill="#f59e0b" stroke="#7c2d12" stroke-width="2"/>
+                            <path d="M25 60 Q40 53 55 60" fill="none" stroke="#fef08a" stroke-width="1.8" stroke-linecap="round"/>
+                        </svg>
+                    </div>
+                    <div>
+                        <h1 class="font-heading font-bold text-2xl sm:text-3xl tracking-wide bg-gradient-to-r from-saltenaDeep via-roastedBrown to-saltenaOrange bg-clip-text text-transparent">
+                            LOS CASTORES
+                        </h1>
+                        <p class="text-[11px] sm:text-xs font-extrabold tracking-wide text-roastedBrown">
+                            La vida es mejor con una salteña
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Centro: Pestañas de Navegación (Sin Videos) -->
+                <nav class="flex flex-wrap items-center justify-center gap-1.5 sm:gap-2 bg-amber-50/95 p-1.5 rounded-2xl border-2 border-saltenaOrange/40">
+                    <button type="button" onclick="switchTab('inicio')" id="btn-tab-inicio" class="nav-tab-btn nav-tab-active px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold text-cocoaText hover:text-saltenaDeep">
+                        Inicio
+                    </button>
+                    <button type="button" onclick="switchTab('catalogo')" id="btn-tab-catalogo" class="nav-tab-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold text-cocoaText hover:text-saltenaDeep">
+                        Catálogo y Sabores
+                    </button>
+                    <button type="button" onclick="switchTab('promociones')" id="btn-tab-promociones" class="nav-tab-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold text-cocoaText hover:text-saltenaDeep">
+                        Promociones
+                    </button>
+                    <button type="button" onclick="switchTab('contacto')" id="btn-tab-contacto" class="nav-tab-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold text-cocoaText hover:text-saltenaDeep">
+                        Contacto / WhatsApp
+                    </button>
+                </nav>
+
+                <!-- Derecha: Accesos directos a WhatsApp y Carrito de Compra -->
+                <div class="flex flex-wrap items-center justify-center gap-2 sm:gap-2.5">
+                    <a href="https://wa.me/59163662582?text=%C2%A1Hola%20LOS%20CASTORES%20Salte%C3%B1as%20(Oruro)!%20%F0%9F%A5%9F%20Mucho%20gusto%2C%20quisiera%20hacer%20un%20pedido."
+                       target="_blank" rel="noopener noreferrer"
+                       title="Pedir al WhatsApp +591 63662582"
+                       class="inline-flex items-center gap-1.5 bg-amber-100 hover:bg-orange-200 text-darkCoffee border border-saltenaOrange/60 px-3 py-2.5 rounded-xl text-xs font-extrabold transition">
+                        <i class="fa-brands fa-whatsapp text-emerald-700 text-sm"></i>
+                        <span>63662582</span>
+                    </a>
+
+                    <a href="https://wa.me/59178666214?text=%C2%A1Hola%20LOS%20CASTORES%20Salte%C3%B1as%20(Oruro)!%20%F0%9F%A5%9F%20Mucho%20gusto%2C%20quisiera%20hacer%20un%20pedido."
+                       target="_blank" rel="noopener noreferrer"
+                       title="Pedir al WhatsApp +591 78666214"
+                       class="inline-flex items-center gap-1.5 bg-amber-100 hover:bg-orange-200 text-darkCoffee border border-saltenaOrange/60 px-3 py-2.5 rounded-xl text-xs font-extrabold transition">
+                        <i class="fa-brands fa-whatsapp text-emerald-700 text-sm"></i>
+                        <span>78666214</span>
+                    </a>
+
+                    <button type="button" onclick="toggleCart(true)" class="relative btn-saltena px-4 py-2.5 rounded-xl font-bold text-xs sm:text-sm flex items-center gap-2 shadow-md">
+                        <i class="fa-solid fa-cart-shopping"></i>
+                        <span>Carrito</span>
+                        <span id="cart-badge" class="bg-darkCoffee text-amberGlow text-xs font-extrabold px-2 py-0.5 rounded-full border border-amberGlow/50">0</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- ========================================================= -->
+    <!-- CONTENIDO PRINCIPAL                                       -->
+    <!-- ========================================================= -->
+    <main class="flex-grow max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-10">
+
+        <!-- ===================================================== -->
+        <!-- PESTAÑA 1: INICIO                                     -->
+        <!-- ===================================================== -->
+        <section id="tab-inicio" class="tab-panel active space-y-12">
+
+            <!-- Hero Principal: Contenido a la izquierda + Castor Chef Animado a la derecha -->
+            <div class="castor-card rounded-[2.25rem] p-6 sm:p-10 lg:p-12 relative overflow-hidden">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+                    <!-- Columna Izquierda -->
+                    <div class="lg:col-span-7 space-y-6 text-center lg:text-left">
+                        <div class="inline-flex items-center gap-2 bg-orange-200 border border-saltenaOrange/60 text-saltenaDeep px-4 py-1.5 rounded-full text-xs font-extrabold tracking-wider uppercase">
+                            <i class="fa-solid fa-fire-flame-curved text-saltenaDeep"></i>
+                            <span>Salteñería Tradicional en Oruro</span>
+                        </div>
+
+                        <h2 class="font-heading font-bold text-4xl sm:text-5xl lg:text-6xl leading-tight text-cocoaText">
+                            LOS CASTORES <br>
+                            <span class="bg-gradient-to-r from-saltenaDeep via-saltenaOrange to-roastedBrown bg-clip-text text-transparent">
+                                La vida es mejor con una salteña
+                            </span>
+                        </h2>
+
+                        <p class="text-stone-800 text-base sm:text-lg max-w-2xl mx-auto lg:mx-0 leading-relaxed font-medium">
+                            Disfruta de salteñas bolivianas recién horneadas con masa dorada, juguito sabroso y rellenos abundantes. Pide nuestras <strong class="text-saltenaDeep">Salteñas Pequeñas a 7 Bs</strong> (Pollo y Carne) o nuestras <strong class="text-roastedBrown">Salteñas Grandes Especiales a 10 Bs</strong> (Pollo, Carne, Fricasé y Pique).
+                        </p>
+
+                        <!-- Características y tamaños -->
+                        <div class="flex flex-wrap items-center justify-center lg:justify-start gap-2.5 pt-1">
+                            <span class="bg-amber-100 border border-saltenaOrange/50 text-cocoaText px-3.5 py-2 rounded-xl text-xs font-extrabold flex items-center gap-2">
+                                <i class="fa-solid fa-utensils text-saltenaDeep"></i> Pequeñas a 7 Bs
+                            </span>
+                            <span class="bg-amber-100 border border-roastedBrown/50 text-roastedBrown px-3.5 py-2 rounded-xl text-xs font-extrabold flex items-center gap-2">
+                                <i class="fa-solid fa-crown text-amber-600"></i> Grandes Especiales a 10 Bs
+                            </span>
+                            <span class="bg-amber-100 border border-orange-400/60 text-cocoaText px-3.5 py-2 rounded-xl text-xs font-extrabold flex items-center gap-2">
+                                <i class="fa-solid fa-pepper-hot text-red-600"></i> Llajua al gusto
+                            </span>
+                            <span class="bg-amber-100 border border-orange-400/60 text-cocoaText px-3.5 py-2 rounded-xl text-xs font-extrabold flex items-center gap-2">
+                                <i class="fa-solid fa-motorcycle text-saltenaDeep"></i> Delivery en Oruro
+                            </span>
+                        </div>
+
+                        <!-- Botones de acción -->
+                        <div class="flex flex-wrap items-center justify-center lg:justify-start gap-4 pt-2">
+                            <button type="button" onclick="switchTab('catalogo')" class="btn-saltena px-7 py-4 rounded-2xl font-bold text-sm sm:text-base flex items-center gap-2.5 shadow-lg">
+                                <i class="fa-solid fa-utensils"></i>
+                                <span>Ver Catálogo y Sabores</span>
+                            </button>
+                            <button type="button" onclick="switchTab('promociones')" class="bg-amber-100 hover:bg-orange-200 text-cocoaText border-2 border-roastedBrown/45 px-6 py-4 rounded-2xl font-bold text-sm sm:text-base flex items-center gap-2.5 transition">
+                                <i class="fa-solid fa-tags text-saltenaDeep"></i>
+                                <span>Promo 2x1 Festivos Oruro</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Columna Derecha: Mascota Castor Chef con Salteña Animada -->
+                    <div class="lg:col-span-5 flex flex-col items-center justify-center relative">
+                        <div id="hero-beaver-wrapper" onclick="triggerHeroBurst(event)" title="¡Haz clic en nuestro Castor Chef!" class="relative w-72 h-72 sm:w-80 sm:h-80 lg:w-96 lg:h-96 flex items-center justify-center select-none">
+                            <svg viewBox="0 0 420 420" class="w-full h-full hero-beaver-anim">
+                                <defs>
+                                    <radialGradient id="heroAuraGrad" cx="50%" cy="50%" r="50%">
+                                        <stop offset="0%" stop-color="#f59e0b" stop-opacity="0.52"/>
+                                        <stop offset="55%" stop-color="#ea580c" stop-opacity="0.28"/>
+                                        <stop offset="100%" stop-color="#fff7ed" stop-opacity="0"/>
+                                    </radialGradient>
+                                    <linearGradient id="saltenaCrustGrad" x1="0" y1="0" x2="1" y2="1">
+                                        <stop offset="0%" stop-color="#fde68a"/>
+                                        <stop offset="48%" stop-color="#f59e0b"/>
+                                        <stop offset="100%" stop-color="#b45309"/>
+                                    </linearGradient>
+                                </defs>
+
+                                <circle cx="210" cy="210" r="185" fill="url(#heroAuraGrad)" class="hero-aura" />
+
+                                <g class="hero-orbit-ring">
+                                    <circle cx="210" cy="210" r="168" fill="none" stroke="#c2410c" stroke-width="2" stroke-dasharray="7 10" opacity="0.55"/>
+                                    <circle cx="210" cy="42" r="5.5" fill="#ea580c" class="sparkle-dot"/>
+                                    <circle cx="378" cy="210" r="5" fill="#d97706" class="sparkle-dot"/>
+                                    <circle cx="210" cy="378" r="5.5" fill="#b45309" class="sparkle-dot"/>
+                                    <circle cx="42" cy="210" r="5" fill="#f59e0b" class="sparkle-dot"/>
+                                </g>
+
+                                <!-- Vapor caliente sobre la salteña -->
+                                <g class="steam-wobble">
+                                    <path d="M175 182 Q168 164 178 150" fill="none" stroke="#ea580c" stroke-width="3.5" stroke-linecap="round" opacity="0.65"/>
+                                    <path d="M210 176 Q203 156 213 140" fill="none" stroke="#c2410c" stroke-width="3.5" stroke-linecap="round" opacity="0.75"/>
+                                    <path d="M245 182 Q238 164 248 150" fill="none" stroke="#ea580c" stroke-width="3.5" stroke-linecap="round" opacity="0.65"/>
+                                </g>
+
+                                <!-- Orejas del Castor -->
+                                <circle cx="144" cy="112" r="22" fill="#854d27" stroke="#431407" stroke-width="3.5"/>
+                                <circle cx="276" cy="112" r="22" fill="#854d27" stroke="#431407" stroke-width="3.5"/>
+
+                                <!-- Cuerpo del Castor -->
+                                <ellipse cx="210" cy="245" rx="74" ry="78" fill="#9a5b25" stroke="#431407" stroke-width="4"/>
+                                <ellipse cx="210" cy="252" rx="46" ry="52" fill="#fde68a" opacity="0.75"/>
+
+                                <!-- Cabeza del Castor -->
+                                <ellipse cx="210" cy="148" rx="64" ry="52" fill="#a16207" stroke="#431407" stroke-width="4"/>
+
+                                <!-- Gorro de Chef -->
+                                <path d="M164 106 Q152 68 184 72 Q210 46 236 72 Q268 68 256 106 Z" fill="#ffffff" stroke="#431407" stroke-width="3.5" stroke-linejoin="round"/>
+                                <rect x="166" y="98" width="88" height="14" rx="6" fill="#fef3c7" stroke="#431407" stroke-width="3"/>
+
+                                <!-- Ojos y hocico -->
+                                <circle cx="188" cy="145" r="7.5" fill="#270e05"/>
+                                <circle cx="185.5" cy="142.5" r="2.5" fill="#ffffff"/>
+                                <circle cx="232" cy="145" r="7.5" fill="#270e05"/>
+                                <circle cx="229.5" cy="142.5" r="2.5" fill="#ffffff"/>
+
+                                <ellipse cx="210" cy="166" rx="26" ry="18" fill="#fef3c7" stroke="#431407" stroke-width="2.5"/>
+                                <ellipse cx="210" cy="159" rx="11" ry="7.5" fill="#431407"/>
+                                <path d="M196 174 Q210 184 224 174" fill="none" stroke="#431407" stroke-width="3" stroke-linecap="round"/>
+
+                                <!-- Dientes característicos del castor -->
+                                <rect x="200" y="176" width="9.5" height="14" rx="2.5" fill="#ffffff" stroke="#431407" stroke-width="2.5"/>
+                                <rect x="209.5" y="176" width="9.5" height="14" rx="2.5" fill="#ffffff" stroke="#431407" stroke-width="2.5"/>
+
+                                <!-- Patitas sosteniendo una gran Salteña -->
+                                <ellipse cx="146" cy="236" rx="20" ry="13" fill="#854d27" stroke="#431407" stroke-width="3"/>
+                                <ellipse cx="274" cy="236" rx="20" ry="13" fill="#854d27" stroke="#431407" stroke-width="3"/>
+
+                                <!-- Gran Salteña Dorada -->
+                                <path d="M124 252 Q210 186 296 252 Q290 288 210 288 Q130 288 124 252 Z" fill="url(#saltenaCrustGrad)" stroke="#7c2d12" stroke-width="4"/>
+                                <path d="M142 254 Q210 222 278 254" fill="none" stroke="#fef9c3" stroke-width="4" stroke-linecap="round" opacity="0.85"/>
+                                <path d="M132 268 Q210 280 288 268" fill="none" stroke="#92400e" stroke-width="3" stroke-dasharray="8 6" stroke-linecap="round"/>
+
+                                <!-- Cola ancha del castor -->
+                                <ellipse cx="298" cy="316" rx="34" ry="17" transform="rotate(-24 298 316)" fill="#5c3317" stroke="#431407" stroke-width="3.5"/>
+                            </svg>
+                        </div>
+                        <span class="text-xs font-extrabold text-cocoaText bg-amber-100 border-2 border-saltenaOrange/60 px-4 py-1.5 rounded-full shadow-sm">
+                            <i class="fa-solid fa-wand-magic-sparkles text-saltenaDeep mr-1"></i> Toca a nuestro Castor Chef
+                        </span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tarjetas de Misión y Visión -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div class="castor-card rounded-[2rem] p-7 sm:p-8 space-y-4">
+                    <div class="w-12 h-12 rounded-2xl bg-orange-200 border border-saltenaOrange/60 flex items-center justify-center text-saltenaDeep text-xl">
+                        <i class="fa-solid fa-heart"></i>
+                    </div>
+                    <h3 class="font-heading font-bold text-2xl text-cocoaText">Nuestra Misión</h3>
+                    <p class="text-stone-800 text-sm sm:text-base leading-relaxed">
+                        Preparar y entregar salteñas bolivianas artesanales en Oruro con masa horneada al punto exacto, rellenos frescos de pollo, carne, fricasé y pique, y un trato cálido que haga sentir a cada cliente que la vida es mejor con una salteña.
+                    </p>
+                </div>
+
+                <div class="castor-card rounded-[2rem] p-7 sm:p-8 space-y-4">
+                    <div class="w-12 h-12 rounded-2xl bg-amber-200 border border-roastedBrown/60 flex items-center justify-center text-roastedBrown text-xl">
+                        <i class="fa-solid fa-star"></i>
+                    </div>
+                    <h3 class="font-heading font-bold text-2xl text-cocoaText">Nuestra Visión</h3>
+                    <p class="text-stone-800 text-sm sm:text-base leading-relaxed">
+                        Consolidar a <strong>Los Castores</strong> como la salteñería favorita de Oruro, reconocida por su sabor tradicional, puntualidad en pedidos, promociones festivas y cercanía con las familias y trabajadores de la ciudad.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===================================================== -->
+        <!-- PESTAÑA 2: CATÁLOGO Y SABORES                         -->
+        <!-- ===================================================== -->
+        <section id="tab-catalogo" class="tab-panel space-y-10">
+
+            <div class="text-center max-w-3xl mx-auto space-y-2">
+                <span class="text-saltenaDeep font-extrabold text-xs uppercase tracking-widest">Recién Salidas del Horno • Oruro</span>
+                <h2 class="font-heading font-bold text-3xl sm:text-4xl text-cocoaText">Nuestro Catálogo de Salteñas</h2>
+                <p class="text-stone-800 text-sm">
+                    Elige tus salteñas individuales o arma tu <strong>Caja Surtida</strong> para compartir. Disponibles en tamaño <strong class="text-saltenaDeep">Pequeña (7 Bs)</strong> y <strong class="text-roastedBrown">Grande Especial (10 Bs)</strong>.
+                </p>
+
+                <!-- Filtro rápido por tamaño y sabor -->
+                <div class="flex flex-wrap items-center justify-center gap-2 pt-3">
+                    <button type="button" onclick="filterSaltenas('all', this)" class="saltena-filter-btn nav-tab-active px-4 py-2 rounded-xl text-xs font-extrabold border border-saltenaOrange/50">
+                        Todas (6)
+                    </button>
+                    <button type="button" onclick="filterSaltenas('pequena', this)" class="saltena-filter-btn bg-amber-100 hover:bg-orange-200 text-cocoaText px-4 py-2 rounded-xl text-xs font-extrabold border border-saltenaOrange/50 transition">
+                        Pequeñas (7 Bs)
+                    </button>
+                    <button type="button" onclick="filterSaltenas('grande', this)" class="saltena-filter-btn bg-amber-100 hover:bg-orange-200 text-cocoaText px-4 py-2 rounded-xl text-xs font-extrabold border border-saltenaOrange/50 transition">
+                        Grandes Especiales (10 Bs)
+                    </button>
+                    <input
+                        id="saltena-search-input"
+                        type="text"
+                        oninput="applySaltenaFilters()"
+                        placeholder="Buscar sabor (pollo, carne, fricasé, pique)..."
+                        class="custom-select rounded-xl px-3.5 py-2 text-xs font-semibold w-64 max-w-full"
+                    >
+                </div>
+            </div>
+
+            <!-- Armador de Caja / Pedido Surtido -->
+            <div class="castor-card rounded-[2rem] p-6 sm:p-8 border-2 border-saltenaDeep/50 space-y-6">
+                <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-saltenaOrange/40 pb-4">
+                    <div>
+                        <span class="bg-orange-200 text-saltenaDeep border border-saltenaOrange/60 text-xs font-extrabold px-3 py-1 rounded-full">
+                            ARMA TU CAJA SURTIDA
+                        </span>
+                        <h3 class="font-heading font-bold text-2xl sm:text-3xl text-cocoaText mt-2">
+                            Personalizador de Pedido Surtido
+                        </h3>
+                    </div>
+                    <div class="bg-amber-50 border border-saltenaOrange/50 rounded-2xl px-4 py-3 text-xs text-stone-800 space-y-1">
+                        <p><strong class="text-saltenaDeep">Salteñas Pequeñas:</strong> 7 Bs c/u (Pollo y Carne)</p>
+                        <p><strong class="text-roastedBrown">Salteñas Grandes Especiales:</strong> 10 Bs c/u (Pollo, Carne, Fricasé y Pique)</p>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                    <div>
+                        <label class="block text-xs font-extrabold text-cocoaText mb-1.5">Tipo y Precio</label>
+                        <select id="box-size-type" onchange="updateBuilderOptions()" class="custom-select w-full rounded-xl px-3.5 py-2.5 text-xs sm:text-sm font-semibold">
+                            <option value="pequena">Salteña Pequeña (7 Bs c/u)</option>
+                            <option value="grande">Salteña Grande Especial (10 Bs c/u)</option>
+                        </select>
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-extrabold text-cocoaText mb-1.5">Cantidad de Salteñas</label>
+                        <select id="box-quantity" onchange="updateBuilderOptions()" class="custom-select w-full rounded-xl px-3.5 py-2.5 text-xs sm:text-sm font-semibold">
+                            <option value="3">3 salteñas</option>
+                            <option value="4">4 salteñas</option>
+                            <option value="6" selected>6 salteñas (Media docena)</option>
+                            <option value="12">12 salteñas (Docena)</option>
+                        </select>
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-extrabold text-cocoaText mb-1.5">Llajua / Picante</label>
+                        <select id="box-spice" class="custom-select w-full rounded-xl px-3.5 py-2.5 text-xs sm:text-sm font-semibold">
+                            <option value="Llajua aparte">Llajua aparte (en bolsita)</option>
+                            <option value="Sin picante">Sin picante</option>
+                            <option value="Poco picante">Poco picante</option>
+                            <option value="Bien picante">Bien picante</option>
+                        </select>
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-extrabold text-cocoaText mb-1.5">Total Estimado</label>
+                        <div id="box-total-preview" class="bg-amber-100 border-2 border-saltenaDeep/40 rounded-xl px-3.5 py-2.5 font-heading font-bold text-xl text-saltenaDeep">
+                            42 Bs
+                        </div>
+                    </div>
+                </div>
+
+                <div class="space-y-2">
+                    <p id="box-flavors-label" class="text-xs font-extrabold text-roastedBrown">
+                        Elige los sabores para tu pedido surtido:
+                    </p>
+                    <div id="box-flavors-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+                        <!-- Llenado por JS -->
+                    </div>
+                </div>
+
+                <div class="flex justify-end">
+                    <button type="button" onclick="addCustomBoxToCart()" class="btn-saltena px-6 py-3.5 rounded-xl font-bold text-sm flex items-center gap-2 shadow-lg">
+                        <i class="fa-solid fa-cart-plus"></i>
+                        <span>Agregar Pedido Surtido al Carrito</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Cuadrícula de Salteñas Individuales (Pequeñas 7 Bs y Grandes Especiales 10 Bs) -->
+            <div id="saltenas-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Tarjetas generadas dinámicamente -->
+            </div>
+
+            <!-- Bebidas y Acompañamientos -->
+            <div class="pt-4 space-y-6">
+                <div class="text-center space-y-1">
+                    <span class="text-saltenaDeep font-extrabold text-xs uppercase tracking-widest">Para Acompañar</span>
+                    <h3 class="font-heading font-bold text-2xl sm:text-3xl text-cocoaText">Bebidas y Extras</h3>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div class="castor-card rounded-[2rem] p-6 flex flex-col justify-between space-y-4">
+                        <div class="space-y-3">
+                            <div class="flex items-center justify-between">
+                                <h4 class="font-heading font-bold text-xl text-cocoaText">Mocochinchi Helado Artesanal</h4>
+                                <span class="font-heading font-bold text-2xl text-saltenaDeep">5 Bs</span>
+                            </div>
+                            <p class="text-stone-800 text-xs leading-relaxed">
+                                Refrescante vaso de mocochinchi con durazno deshidratado y canela, ideal para acompañar tus salteñas.
+                            </p>
+                            <div>
+                                <label class="block text-xs font-bold text-cocoaText mb-1">Cantidad</label>
+                                <select id="moco-qty" class="custom-select w-full rounded-xl px-3 py-2 text-xs font-semibold">
+                                    <option value="1">1 vaso (5 Bs)</option>
+                                    <option value="2">2 vasos (10 Bs)</option>
+                                    <option value="4">4 vasos (20 Bs)</option>
+                                </select>
+                            </div>
+                        </div>
+                        <button type="button" onclick="addDrinkToCart('Mocochinchi Helado Artesanal', 5, 'moco-qty')" class="w-full btn-saltena py-3 rounded-xl font-bold text-xs flex items-center justify-center gap-2">
+                            <i class="fa-solid fa-cart-plus"></i> Agregar Mocochinchi
+                        </button>
+                    </div>
+
+                    <div class="castor-card rounded-[2rem] p-6 flex flex-col justify-between space-y-4">
+                        <div class="space-y-3">
+                            <div class="flex items-center justify-between">
+                                <h4 class="font-heading font-bold text-xl text-cocoaText">Gaseosa Personal Helada</h4>
+                                <span class="font-heading font-bold text-2xl text-saltenaDeep">6 Bs</span>
+                            </div>
+                            <p class="text-stone-800 text-xs leading-relaxed">
+                                Bien fría para acompañar tu salteña de pollo, carne, fricasé o pique.
+                            </p>
+                            <div>
+                                <label class="block text-xs font-bold text-cocoaText mb-1">Sabor y Cantidad</label>
+                                <div class="grid grid-cols-2 gap-2">
+                                    <select id="soda-flavor" class="custom-select w-full rounded-xl px-3 py-2 text-xs font-semibold">
+                                        <option value="Cola">Cola</option>
+                                        <option value="Naranja">Naranja</option>
+                                        <option value="Papaya">Papaya</option>
+                                    </select>
+                                    <select id="soda-qty" class="custom-select w-full rounded-xl px-3 py-2 text-xs font-semibold">
+                                        <option value="1">1 unidad (6 Bs)</option>
+                                        <option value="2">2 unidades (12 Bs)</option>
+                                        <option value="4">4 unidades (24 Bs)</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+                        <button type="button" onclick="addSodaToCart()" class="w-full btn-saltena py-3 rounded-xl font-bold text-xs flex items-center justify-center gap-2">
+                            <i class="fa-solid fa-cart-plus"></i> Agregar Gaseosa
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===================================================== -->
+        <!-- PESTAÑA 3: PROMOCIONES (2x1 EN DÍAS FESTIVOS EN ORURO) -->
+        <!-- ===================================================== -->
+        <section id="tab-promociones" class="tab-panel space-y-8">
+            <div class="text-center max-w-3xl mx-auto space-y-3">
+                <span class="bg-orange-200 text-saltenaDeep border border-saltenaOrange/60 font-extrabold text-xs uppercase tracking-widest px-4 py-1.5 rounded-full inline-block">
+                    Ofertas Especiales en Oruro
+                </span>
+                <h2 class="font-heading font-bold text-3xl sm:text-4xl text-cocoaText">Promociones Los Castores</h2>
+                <div class="inline-flex items-center gap-2 bg-amber-100 border-2 border-saltenaDeep/50 text-cocoaText px-4 py-2.5 rounded-2xl text-xs sm:text-sm font-bold">
+                    <i class="fa-solid fa-calendar-star text-saltenaDeep"></i>
+                    <span>Promoción especial: <strong>2x1 en Días Festivos en Oruro</strong> (Carnaval de Oruro, Aniversario de Oruro, feriados y fiestas patronales).</span>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                <!-- Promoción Principal: 2x1 en Días Festivos en Oruro -->
+                <div class="castor-card rounded-[2rem] p-6 sm:p-8 flex flex-col justify-between space-y-5 border-2 border-saltenaDeep/60">
+                    <div class="space-y-4">
+                        <div class="h-44 rounded-2xl border-2 border-saltenaOrange/50 overflow-hidden relative bg-gradient-to-br from-amber-100 via-orange-200 to-amber-300 flex items-center justify-center">
+                            <svg viewBox="0 0 400 170" class="w-full h-full">
+                                <circle cx="105" cy="88" r="56" fill="#f97316" opacity="0.22" />
+                                <circle cx="295" cy="88" r="56" fill="#d97706" opacity="0.25" />
+                                <!-- Salteña 1 -->
+                                <path d="M88 106 Q135 66 182 106 Q178 128 135 128 Q92 128 88 106 Z" fill="#f59e0b" stroke="#7c2d12" stroke-width="3" />
+                                <path d="M100 106 Q135 88 170 106" fill="none" stroke="#fef9c3" stroke-width="3" stroke-linecap="round" />
+                                <!-- Salteña 2 -->
+                                <path d="M218 106 Q265 66 312 106 Q308 128 265 128 Q222 128 218 106 Z" fill="#ea580c" stroke="#7c2d12" stroke-width="3" />
+                                <path d="M230 106 Q265 88 300 106" fill="none" stroke="#fef9c3" stroke-width="3" stroke-linecap="round" />
+                                <!-- Badge 2x1 -->
+                                <circle cx="200" cy="72" r="24" fill="#431407" stroke="#fbbf24" stroke-width="3" />
+                                <text x="200" y="78" text-anchor="middle" fill="#fbbf24" font-family="Fredoka, sans-serif" font-weight="bold" font-size="18">2x1</text>
+                            </svg>
+                            <span class="absolute top-3 left-3 bg-saltenaDeep text-white text-[11px] font-extrabold px-3 py-1 rounded-full shadow">
+                                2x1 • DÍAS FESTIVOS EN ORURO
+                            </span>
+                        </div>
+
+                        <div class="flex items-center justify-between gap-2">
+                            <h3 class="font-heading font-bold text-2xl text-cocoaText">2x1 en Días Festivos en Oruro</h3>
+                            <span id="promo-2x1-price-badge" class="font-heading font-bold text-3xl text-saltenaDeep shrink-0">10 Bs</span>
+                        </div>
+                        <p class="text-stone-800 text-sm">
+                            Válido en <strong>días festivos en Oruro</strong>: paga el valor de <strong>1 salteña</strong> y llévate <strong>2 salteñas</strong> eligiendo los sabores que prefieras.
+                        </p>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
+                            <div>
+                                <label class="block text-xs font-extrabold text-cocoaText mb-1">Salteña 1 (Pagas esta)</label>
+                                <select id="promo-2x1-first" onchange="syncPromo2x1Price()" class="custom-select w-full rounded-xl px-3 py-2.5 text-xs sm:text-sm font-semibold">
+                                    <option value="Grande Especial de Pollo|10">Grande Especial de Pollo (10 Bs)</option>
+                                    <option value="Grande Especial de Carne|10">Grande Especial de Carne (10 Bs)</option>
+                                    <option value="Grande Especial de Fricasé|10">Grande Especial de Fricasé (10 Bs)</option>
+                                    <option value="Grande Especial de Pique|10">Grande Especial de Pique (10 Bs)</option>
+                                    <option value="Pequeña de Pollo|7">Pequeña de Pollo (7 Bs)</option>
+                                    <option value="Pequeña de Carne|7">Pequeña de Carne (7 Bs)</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="block text-xs font-extrabold text-cocoaText mb-1">Salteña 2 (Gratis 2x1)</label>
+                                <select id="promo-2x1-second" class="custom-select w-full rounded-xl px-3 py-2.5 text-xs sm:text-sm font-semibold">
+                                    <option value="Grande Especial de Carne">Grande Especial de Carne</option>
+                                    <option value="Grande Especial de Pollo">Grande Especial de Pollo</option>
+                                    <option value="Grande Especial de Fricasé">Grande Especial de Fricasé</option>
+                                    <option value="Grande Especial de Pique">Grande Especial de Pique</option>
+                                    <option value="Pequeña de Pollo">Pequeña de Pollo</option>
+                                    <option value="Pequeña de Carne">Pequeña de Carne</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                            <div>
+                                <label class="block text-xs font-extrabold text-cocoaText mb-1">Cantidad de Packs 2x1</label>
+                                <select id="promo-2x1-qty" onchange="syncPromo2x1Price()" class="custom-select w-full rounded-xl px-3 py-2.5 text-xs sm:text-sm font-semibold">
+                                    <option value="1">1 pack 2x1 (llevas 2 salteñas)</option>
+                                    <option value="2">2 packs 2x1 (llevas 4 salteñas)</option>
+                                    <option value="3">3 packs 2x1 (llevas 6 salteñas)</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="block text-xs font-extrabold text-cocoaText mb-1">Llajua / Picante</label>
+                                <select id="promo-2x1-spice" class="custom-select w-full rounded-xl px-3 py-2.5 text-xs sm:text-sm font-semibold">
+                                    <option value="Llajua aparte">Llajua aparte</option>
+                                    <option value="Sin picante">Sin picante</option>
+                                    <option value="Poco picante">Poco picante</option>
+                                    <option value="Bien picante">Bien picante</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+
+                    <button type="button" onclick="addPromo2x1ToCart()" class="w-full btn-saltena py-3.5 rounded-xl font-bold text-sm flex items-center justify-center gap-2">
+                        <i class="fa-solid fa-cart-plus"></i>
+                        <span id="promo-2x1-btn-label">Agregar Promo 2x1 Festivos Oruro (10 Bs)</span>
+                    </button>
+                </div>
+
+                <!-- Promoción 2: Media Docena Especial -->
+                <div class="castor-card rounded-[2rem] p-6 sm:p-8 flex flex-col justify-between space-y-5 border-2 border-roastedBrown/50">
+                    <div class="space-y-4">
+                        <div class="h-44 rounded-2xl border-2 border-roastedBrown/40 overflow-hidden relative bg-gradient-to-br from-orange-200 via-amber-100 to-orange-300 flex items-center justify-center">
+                            <svg viewBox="0 0 400 170" class="w-full h-full">
+                                <rect x="85" y="48" width="230" height="96" rx="18" fill="#fef3c7" stroke="#7c2d12" stroke-width="3.5" />
+                                <rect x="97" y="60" width="206" height="72" rx="12" fill="#fed7aa" stroke="#ea580c" stroke-width="2" stroke-dasharray="6 4" />
+                                <path d="M115 96 Q142 74 169 96 Q165 110 142 110 Q119 110 115 96 Z" fill="#f59e0b" stroke="#7c2d12" stroke-width="2.5" />
+                                <path d="M173 96 Q200 74 227 96 Q223 110 200 110 Q177 110 173 96 Z" fill="#ea580c" stroke="#7c2d12" stroke-width="2.5" />
+                                <path d="M231 96 Q258 74 285 96 Q281 110 258 110 Q235 110 231 96 Z" fill="#d97706" stroke="#7c2d12" stroke-width="2.5" />
+                            </svg>
+                            <span class="absolute top-3 left-3 bg-roastedBrown text-amberGlow text-[11px] font-extrabold px-3 py-1 rounded-full shadow">
+                                PACK COMPARTIR • ORURO
+                            </span>
+                        </div>
+
+                        <div class="flex items-center justify-between gap-2">
+                            <h3 class="font-heading font-bold text-2xl text-cocoaText">Caja de 6 Salteñas Especiales</h3>
+                            <div class="text-right shrink-0">
+                                <span class="text-xs text-stone-600 line-through block font-semibold">Antes: 60 Bs</span>
+                                <span class="font-heading font-bold text-3xl text-roastedBrown">55 Bs</span>
+                            </div>
+                        </div>
+                        <p class="text-stone-800 text-sm">
+                            Elige <strong>3 sabores</strong> para tu caja de 6 salteñas grandes especiales con precio especial de <strong>55 Bs</strong> en días festivos de Oruro.
+                        </p>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-1">
+                            <div>
+                                <label class="block text-xs font-extrabold text-cocoaText mb-1">Sabor 1 (2 u.)</label>
+                                <select id="promo6-flavor-1" class="custom-select w-full rounded-xl px-3 py-2.5 text-xs sm:text-sm font-semibold">
+                                    <option value="Pollo">Pollo</option>
+                                    <option value="Carne">Carne</option>
+                                    <option value="Fricasé">Fricasé</option>
+                                    <option value="Pique">Pique</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="block text-xs font-extrabold text-cocoaText mb-1">Sabor 2 (2 u.)</label>
+                                <select id="promo6-flavor-2" class="custom-select w-full rounded-xl px-3 py-2.5 text-xs sm:text-sm font-semibold">
+                                    <option value="Carne">Carne</option>
+                                    <option value="Pollo">Pollo</option>
+                                    <option value="Fricasé">Fricasé</option>
+                                    <option value="Pique">Pique</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="block text-xs font-extrabold text-cocoaText mb-1">Sabor 3 (2 u.)</label>
+                                <select id="promo6-flavor-3" class="custom-select w-full rounded-xl px-3 py-2.5 text-xs sm:text-sm font-semibold">
+                                    <option value="Fricasé">Fricasé</option>
+                                    <option value="Pique">Pique</option>
+                                    <option value="Pollo">Pollo</option>
+                                    <option value="Carne">Carne</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+
+                    <button type="button" onclick="addPromo6ToCart()" class="w-full btn-saltena py-3.5 rounded-xl font-bold text-sm flex items-center justify-center gap-2">
+                        <i class="fa-solid fa-crown"></i>
+                        <span>Agregar Caja de 6 (55 Bs • Antes 60 Bs)</span>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===================================================== -->
+        <!-- PESTAÑA 4: CONTACTO / WHATSAPP Y CARRITO ACTIVO       -->
+        <!-- ===================================================== -->
+        <section id="tab-contacto" class="tab-panel space-y-8">
+            <div class="text-center max-w-2xl mx-auto space-y-2">
+                <span class="text-saltenaDeep font-extrabold text-xs uppercase tracking-widest">Pedidos por WhatsApp, Croquis y QR</span>
+                <h2 class="font-heading font-bold text-3xl sm:text-4xl text-cocoaText">Contacto, Carrito y Pago por QR en Oruro</h2>
+                <p class="text-stone-800 text-sm font-medium">
+                    Haz tu pedido por WhatsApp al <strong>+591 63662582</strong> o <strong>+591 78666214</strong>, revisa tu carrito aquí mismo o escanea nuestro código QR <strong>altoke</strong>.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <div class="castor-card rounded-[2rem] p-6 text-center space-y-2.5">
+                    <div class="w-12 h-12 rounded-2xl bg-emerald-100 text-emerald-700 flex items-center justify-center mx-auto text-xl">
+                        <i class="fa-brands fa-whatsapp"></i>
+                    </div>
+                    <h3 class="font-heading font-bold text-xl text-cocoaText">WhatsApp para Pedidos</h3>
+                    <div class="flex flex-wrap items-center justify-center gap-2">
+                        <a href="https://wa.me/59163662582?text=%C2%A1Hola%20LOS%20CASTORES%20Salte%C3%B1as!%20Quisiera%20hacer%20un%20pedido." target="_blank" rel="noopener noreferrer" class="bg-emerald-50 hover:bg-emerald-100 border border-emerald-400 text-emerald-800 font-extrabold text-sm px-3 py-1 rounded-xl transition">
+                            <i class="fa-brands fa-whatsapp mr-1"></i>+591 63662582
+                        </a>
+                        <a href="https://wa.me/59178666214?text=%C2%A1Hola%20LOS%20CASTORES%20Salte%C3%B1as!%20Quisiera%20hacer%20un%20pedido." target="_blank" rel="noopener noreferrer" class="bg-emerald-50 hover:bg-emerald-100 border border-emerald-400 text-emerald-800 font-extrabold text-sm px-3 py-1 rounded-xl transition">
+                            <i class="fa-brands fa-whatsapp mr-1"></i>+591 78666214
+                        </a>
+                    </div>
+                    <p class="text-stone-700 text-xs">Pedidos rápidos y reservas para oficinas o eventos en Oruro</p>
+                </div>
+
+                <div class="castor-card rounded-[2rem] p-6 text-center space-y-2">
+                    <div class="w-12 h-12 rounded-2xl bg-orange-200 text-saltenaDeep flex items-center justify-center mx-auto text-xl">
+                        <i class="fa-solid fa-location-dot"></i>
+                    </div>
+                    <h3 class="font-heading font-bold text-xl text-cocoaText">Ubicación</h3>
+                    <p class="text-cocoaText font-bold text-sm">Calle Sta. Bárbara (entre C. Arce y Av. Quintana)</p>
+                    <p class="text-stone-700 text-xs">Oruro — La vida es mejor con una salteña</p>
+                </div>
+
+                <div class="castor-card rounded-[2rem] p-6 text-center space-y-2">
+                    <div class="w-12 h-12 rounded-2xl bg-amber-200 text-roastedBrown flex items-center justify-center mx-auto text-xl">
+                        <i class="fa-solid fa-clock"></i>
+                    </div>
+                    <h3 class="font-heading font-bold text-xl text-cocoaText">Horario de Atención</h3>
+                    <p class="text-cocoaText font-bold text-sm">Lunes a Domingo</p>
+                    <p class="text-stone-700 text-xs">07:30 a 14:30 y 16:30 a 20:30</p>
+                </div>
+            </div>
+
+            <!-- Resumen en vivo del Carrito de Compra dentro de Contacto -->
+            <div class="castor-card rounded-[2rem] p-6 sm:p-8 border-2 border-saltenaDeep/50 space-y-5">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-saltenaOrange/40 pb-4">
+                    <div>
+                        <span class="bg-orange-200 text-saltenaDeep border border-saltenaOrange/60 text-xs font-extrabold px-3 py-1 rounded-full">
+                            CARRITO ACTIVO EN CONTACTO
+                        </span>
+                        <h3 class="font-heading font-bold text-2xl text-cocoaText mt-2">Tu Pedido Actual</h3>
+                    </div>
+                    <div class="flex flex-wrap items-center gap-2">
+                        <button type="button" onclick="switchTab('catalogo')" class="bg-amber-100 hover:bg-orange-200 text-cocoaText border border-saltenaOrange/60 px-4 py-2 rounded-xl text-xs font-extrabold transition">
+                            <i class="fa-solid fa-plus mr-1"></i> Escoger Sabores y Precios
+                        </button>
+                        <button type="button" onclick="switchTab('promociones')" class="bg-amber-100 hover:bg-orange-200 text-roastedBrown border border-roastedBrown/60 px-4 py-2 rounded-xl text-xs font-extrabold transition">
+                            <i class="fa-solid fa-tags mr-1"></i> Ver Promociones (2x1)
+                        </button>
+                    </div>
+                </div>
+
+                <div id="contact-cart-summary" class="space-y-2.5">
+                    <!-- Rellenado dinámicamente desde el carrito -->
+                </div>
+
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pt-3 border-t border-saltenaOrange/40">
+                    <div class="text-sm font-bold text-cocoaText">
+                        Total de tu carrito: <span id="contact-cart-total" class="font-heading font-bold text-2xl text-saltenaDeep ml-1">0 Bs</span>
+                    </div>
+                    <div class="flex flex-wrap items-center gap-2.5">
+                        <button type="button" onclick="sendSmartWhatsAppFromContact('59163662582')" class="btn-saltena px-5 py-3 rounded-xl font-bold text-xs sm:text-sm flex items-center gap-2 shadow-md">
+                            <i class="fa-brands fa-whatsapp text-base"></i>
+                            <span>Enviar Pedido al +591 63662582</span>
+                        </button>
+                        <button type="button" onclick="sendSmartWhatsAppFromContact('59178666214')" class="bg-amber-100 hover:bg-orange-200 text-darkCoffee border-2 border-roastedBrown/50 px-5 py-3 rounded-xl font-extrabold text-xs sm:text-sm flex items-center gap-2 transition">
+                            <i class="fa-brands fa-whatsapp text-emerald-700 text-base"></i>
+                            <span>Enviar Pedido al +591 78666214</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Croquis / Mapa de Ubicación de Los Castores en Oruro -->
+            <div class="castor-card rounded-[2rem] p-6 sm:p-8 space-y-4 border-2 border-saltenaDeep/45">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                    <div>
+                        <span class="bg-orange-200 text-saltenaDeep border border-saltenaOrange/60 text-xs font-extrabold px-3 py-1 rounded-full">
+                            CROQUIS DE UBICACIÓN • LOS CASTORES
+                        </span>
+                        <h3 class="font-heading font-bold text-2xl text-cocoaText mt-2">Calle Sta. Bárbara (entre C. Arce y Av. Quintana) — Oruro</h3>
+                    </div>
+                    <a href="https://www.google.com/maps/search/?api=1&query=Calle+Santa+Barbara+entre+Calle+Arce+y+Avenida+Quintana+Oruro+Bolivia" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 bg-amber-100 hover:bg-orange-200 text-cocoaText border border-saltenaOrange/60 px-4 py-2 rounded-xl text-xs font-extrabold transition self-start">
+                        <i class="fa-solid fa-diamond-turn-right text-saltenaDeep"></i>
+                        <span>Abrir en Google Maps</span>
+                    </a>
+                </div>
+                <div class="rounded-2xl overflow-hidden border-2 border-saltenaDeep/50 bg-amber-50 max-w-4xl mx-auto shadow-xl">
+                    <img
+                        id="croquis-castores-img"
+                        src="image_7160be.jpg"
+                        alt="Croquis de Ubicación LOS CASTORES - Calle Sta. Bárbara, Oruro"
+                        onerror="window.renderCroquisCastoresFallback(this)"
+                        class="w-full h-auto block"
+                    >
+                </div>
+                <p class="text-xs text-stone-800 font-medium flex items-center gap-2">
+                    <i class="fa-solid fa-map-pin text-red-600"></i>
+                    <span>Referencia: Calle Sta. Bárbara (entre C. Arce y Av. Quintana), cerca de Claudina Thevenet, Calle San Felipe y Jesús de Nazareth en Oruro.</span>
+                </p>
+            </div>
+
+            <!-- Bloque de Datos del Cliente + Código QR altoke -->
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                <!-- Columna 1: Datos del Pedido y Ubicación de Envío -->
+                <div class="castor-card rounded-[2rem] p-6 sm:p-8 flex flex-col justify-between space-y-5">
+                    <div class="space-y-4">
+                        <span class="bg-amber-200 text-roastedBrown border border-roastedBrown/50 text-xs font-extrabold px-3.5 py-1 rounded-full">
+                            DATOS Y DELIVERY EN ORURO
+                        </span>
+                        <h3 class="font-heading font-bold text-2xl text-cocoaText">Nombre y Ubicación de tu Envío</h3>
+                        <p class="text-stone-800 text-xs sm:text-sm">
+                            Completa a nombre de quién sale el pedido y dónde entregaremos tus salteñas.
+                        </p>
+
+                        <div>
+                            <label class="block text-xs font-extrabold text-cocoaText mb-1">A nombre de (Titular del depósito / pago)</label>
+                            <p class="text-[11px] text-roastedBrown font-semibold mb-1.5 leading-snug">
+                                * Debe ser el <strong>mismo nombre</strong> con el que se deposite el dinero por <strong>QR o Efectivo</strong>.
+                            </p>
+                            <input
+                                id="contact-customer-name"
+                                type="text"
+                                oninput="syncDeliveryFields('contact')"
+                                placeholder="Nombre completo del titular que realiza el pago..."
+                                class="custom-select w-full rounded-xl px-3.5 py-2.5 text-sm"
+                            >
+                        </div>
+
+                        <div>
+                            <label class="block text-xs font-extrabold text-cocoaText mb-1.5">Modalidad de Entrega</label>
+                            <select id="contact-delivery-type" onchange="syncDeliveryFields('contact')" class="custom-select w-full rounded-xl px-3.5 py-2.5 text-sm font-semibold">
+                                <option value="Envío a domicilio">Envío a domicilio (Delivery en Oruro)</option>
+                                <option value="Recoger en tienda">Recoger personalmente en tienda (Calle Sta. Bárbara)</option>
+                            </select>
+                        </div>
+
+                        <div>
+                            <label class="block text-xs font-extrabold text-cocoaText mb-1.5">Dirección, Zona y Referencia</label>
+                            <textarea
+                                id="contact-delivery-address"
+                                oninput="syncDeliveryFields('contact')"
+                                rows="2"
+                                placeholder="Ej.: Calle Sta. Bárbara y Av. Quintana, casa con reja café..."
+                                class="custom-select w-full rounded-xl px-3.5 py-2.5 text-sm"
+                            ></textarea>
+                        </div>
+
+                        <div>
+                            <label class="block text-xs font-extrabold text-cocoaText mb-1.5">Método de Pago</label>
+                            <select id="contact-payment-method" onchange="syncDeliveryFields('contact')" class="custom-select w-full rounded-xl px-3.5 py-2.5 text-sm font-semibold">
+                                <option value="Pago por QR altoke (Ya escaneado)">Pago por QR altoke (Ya escaneado)</option>
+                                <option value="Solicitar código QR por WhatsApp">Pago por QR — Solicitar código QR por WhatsApp</option>
+                                <option value="Efectivo">Efectivo</option>
+                            </select>
+                        </div>
+
+                        <div>
+                            <label class="block text-xs font-extrabold text-cocoaText mb-1.5">Número de WhatsApp de destino</label>
+                            <select id="contact-whatsapp-number" onchange="syncDeliveryFields('contact')" class="custom-select w-full rounded-xl px-3.5 py-2.5 text-sm font-semibold">
+                                <option value="59163662582">+591 63662582 (Línea 1)</option>
+                                <option value="59178666214">+591 78666214 (Línea 2)</option>
+                            </select>
+                        </div>
+
+                        <button type="button" onclick="fillGeoLocation()" class="w-full bg-amber-100 hover:bg-orange-200 text-cocoaText border-2 border-saltenaOrange/60 py-2.5 rounded-xl text-xs font-extrabold transition flex items-center justify-center gap-2">
+                            <i class="fa-solid fa-location-crosshairs text-saltenaDeep"></i>
+                            <span>Usar mi Ubicación Actual (GPS)</span>
+                        </button>
+                    </div>
+
+                    <div class="space-y-2 pt-2">
+                        <p class="text-[11px] font-bold text-roastedBrown text-center">Enviar mi Carrito de Compra por WhatsApp:</p>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                            <button type="button" onclick="sendSmartWhatsAppFromContact('59163662582')" class="btn-saltena px-4 py-3.5 rounded-xl font-bold text-xs sm:text-sm flex items-center justify-center gap-2 shadow-md">
+                                <i class="fa-brands fa-whatsapp text-base"></i>
+                                <span>Pedir al 63662582</span>
+                            </button>
+                            <button type="button" onclick="sendSmartWhatsAppFromContact('59178666214')" class="bg-amber-100 hover:bg-orange-200 text-darkCoffee border-2 border-roastedBrown/50 px-4 py-3.5 rounded-xl font-extrabold text-xs sm:text-sm flex items-center justify-center gap-2 transition">
+                                <i class="fa-brands fa-whatsapp text-emerald-700 text-base"></i>
+                                <span>Pedir al 78666214</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Columna 2: Tarjeta QR de Pago altoke y Copia de Cuenta -->
+                <div class="castor-card rounded-[2rem] p-6 sm:p-8 flex flex-col items-center justify-between text-center space-y-4">
+                    <div class="space-y-3 flex flex-col items-center">
+                        <span class="bg-orange-200 text-saltenaDeep border border-orange-400 text-xs font-extrabold px-3.5 py-1 rounded-full">
+                            PAGOS: QR ALTOKE • EFECTIVO
+                        </span>
+                        <h3 class="font-heading font-bold text-2xl text-cocoaText">Paga por QR altoke o en Efectivo</h3>
+                        <p class="text-stone-700 text-xs sm:text-sm max-w-md">
+                            Escanea nuestro código QR <strong>altoke</strong> desde tu aplicación bancaria o billetera móvil y envíanos el comprobante al <strong>+591 63662582</strong> o <strong>+591 78666214</strong>. También aceptamos pagos en <strong>Efectivo</strong>.
+                        </p>
+                    </div>
+
+                    <div class="bg-white rounded-3xl p-4 shadow-xl border-4 border-saltenaOrange/60 max-w-xs w-full">
+                        <img
+                            id="payment-qr-img"
+                            src="image_73ad83.jpg"
+                            alt="QR de Pago altoke - Los Castores"
+                            onerror="window.renderQrCastoresFallback(this)"
+                            class="w-full h-auto rounded-2xl mx-auto block"
+                        >
+                    </div>
+
+                    <div class="bg-amber-50 border border-saltenaOrange/50 rounded-2xl px-4 py-3 w-full max-w-xs space-y-1.5">
+                        <p class="text-xs text-stone-700">Válido hasta: <strong class="text-cocoaText">19 de noviembre de 2028</strong></p>
+                        <p class="text-xs text-stone-700">CTA: <strong class="text-saltenaDeep text-sm">3796374-000-001</strong></p>
+                        <button type="button" onclick="copyAccountNumber()" class="mt-2 w-full btn-saltena py-2 rounded-xl text-xs font-bold transition flex items-center justify-center gap-2">
+                            <i class="fa-regular fa-copy"></i>
+                            <span>Copiar N.º de Cuenta</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- ========================================================= -->
+    <!-- PANEL LATERAL DEL CARRITO DE COMPRA                       -->
+    <!-- ========================================================= -->
+    <div id="cart-backdrop" onclick="toggleCart(false)" class="fixed inset-0 bg-black/60 backdrop-blur-xs z-50 hidden transition-opacity"></div>
+    <aside id="cart-drawer" class="fixed top-0 right-0 h-full w-full max-w-md bg-creamWarm border-l-2 border-saltenaDeep/50 z-50 transform translate-x-full transition-transform duration-300 flex flex-col justify-between shadow-2xl">
+        <div class="p-5 border-b border-saltenaOrange/40 bg-orange-100 flex items-center justify-between">
+            <div class="flex items-center gap-2.5">
+                <i class="fa-solid fa-cart-shopping text-saltenaDeep text-xl"></i>
+                <h3 class="font-heading font-bold text-xl text-cocoaText">Carrito de Compra</h3>
+            </div>
+            <button type="button" onclick="toggleCart(false)" class="w-9 h-9 rounded-xl bg-amber-50 text-cocoaText hover:bg-orange-200 flex items-center justify-center border border-saltenaOrange/50">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+        </div>
+
+        <div id="cart-items-container" class="flex-grow overflow-y-auto p-5 space-y-3">
+            <!-- Productos del carrito -->
+        </div>
+
+        <div class="p-5 border-t border-saltenaOrange/40 bg-orange-100/95 space-y-3">
+            <!-- Datos del Cliente, Ubicación de Envío y Pago dentro del Carrito -->
+            <div class="space-y-2.5 bg-amber-50 border border-saltenaOrange/50 rounded-2xl p-3.5">
+                <div class="flex items-center justify-between">
+                    <span class="text-xs font-extrabold text-saltenaDeep flex items-center gap-1.5">
+                        <i class="fa-solid fa-user-check"></i>
+                        <span>Datos de Entrega y Pago</span>
+                    </span>
+                    <button type="button" onclick="fillGeoLocation()" class="text-[11px] font-bold text-roastedBrown hover:text-saltenaDeep underline">
+                        Detectar GPS
+                    </button>
+                </div>
+
+                <div>
+                    <input
+                        id="cart-customer-name"
+                        type="text"
+                        oninput="syncDeliveryFields('cart')"
+                        placeholder="Nombre del titular que deposita (QR o Efectivo)"
+                        class="custom-select w-full rounded-xl px-3 py-2 text-xs"
+                    >
+                    <p class="text-[10px] text-roastedBrown font-semibold mt-1 px-1">
+                        * Ingresa el nombre exacto con el que se depositará el pago (QR o Efectivo).
+                    </p>
+                </div>
+
+                <select id="cart-delivery-type" onchange="syncDeliveryFields('cart')" class="custom-select w-full rounded-xl px-3 py-2 text-xs font-semibold">
+                    <option value="Envío a domicilio">Envío a domicilio (Delivery en Oruro)</option>
+                    <option value="Recoger en tienda">Recoger personalmente en tienda (Calle Sta. Bárbara)</option>
+                </select>
+
+                <input
+                    id="cart-delivery-address"
+                    type="text"
+                    oninput="syncDeliveryFields('cart')"
+                    placeholder="Ubicación / dirección / zona de envío..."
+                    class="custom-select w-full rounded-xl px-3 py-2 text-xs"
+                >
+
+                <select id="cart-payment-method" onchange="syncDeliveryFields('cart')" class="custom-select w-full rounded-xl px-3 py-2 text-xs font-semibold">
+                    <option value="Pago por QR altoke (Ya escaneado)">Pago por QR altoke (Ya escaneado)</option>
+                    <option value="Solicitar código QR por WhatsApp">Pago por QR — Solicitar código QR por WhatsApp</option>
+                    <option value="Efectivo">Efectivo</option>
+                </select>
+
+                <div>
+                    <label class="block text-[11px] font-bold text-cocoaText mb-1">Enviar pedido al WhatsApp:</label>
+                    <select id="cart-whatsapp-number" onchange="syncDeliveryFields('cart')" class="custom-select w-full rounded-xl px-3 py-2 text-xs font-semibold">
+                        <option value="59163662582">+591 63662582 (Línea 1)</option>
+                        <option value="59178666214">+591 78666214 (Línea 2)</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="flex items-center justify-between">
+                <span class="text-cocoaText font-bold text-sm">Total a pagar:</span>
+                <span id="cart-total-price" class="font-heading font-bold text-2xl text-saltenaDeep">0 Bs</span>
+            </div>
+            <div class="grid grid-cols-2 gap-2">
+                <button type="button" onclick="sendOrderToWhatsApp('59163662582')" class="w-full btn-saltena py-3 rounded-xl font-bold text-xs flex items-center justify-center gap-1.5 shadow-md">
+                    <i class="fa-brands fa-whatsapp text-base"></i>
+                    <span>Pedir al 63662582</span>
+                </button>
+                <button type="button" onclick="sendOrderToWhatsApp('59178666214')" class="w-full bg-amber-50 hover:bg-orange-200 text-darkCoffee border-2 border-roastedBrown/50 py-3 rounded-xl font-extrabold text-xs flex items-center justify-center gap-1.5 shadow-sm transition">
+                    <i class="fa-brands fa-whatsapp text-emerald-700 text-base"></i>
+                    <span>Pedir al 78666214</span>
+                </button>
+            </div>
+        </div>
+    </aside>
+
+    <!-- ========================================================= -->
+    <!-- PIE DE PÁGINA                                             -->
+    <!-- ========================================================= -->
+    <footer class="border-t-2 border-saltenaDeep/50 bg-gradient-to-r from-orange-200 via-amber-100 to-orange-200 py-6 mt-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-stone-800">
+            <div class="flex items-center gap-2.5">
+                <span class="w-3 h-3 rounded-full bg-gradient-to-r from-saltenaOrange to-roastedBrown"></span>
+                <strong class="text-cocoaText font-heading text-sm">LOS CASTORES</strong>
+                <span>— La vida es mejor con una salteña • Oruro, Bolivia</span>
+            </div>
+            <p>Pedidos al WhatsApp: <a href="https://wa.me/59163662582" target="_blank" rel="noopener noreferrer" class="text-saltenaDeep font-extrabold hover:underline">+591 63662582</a> • <a href="https://wa.me/59178666214" target="_blank" rel="noopener noreferrer" class="text-roastedBrown font-extrabold hover:underline">+591 78666214</a></p>
+        </div>
+    </footer>
+
+    <!-- ========================================================= -->
+    <!-- LÓGICA JAVASCRIPT                                         -->
+    <!-- ========================================================= -->
+    <script>
+        const saltenaCatalog = [
+            {
+                id: 'pequena-pollo',
+                name: 'Salteña Pequeña de Pollo',
+                sizeLabel: 'Pequeña',
+                price: 7,
+                badge: 'Pequeña • 7 Bs',
+                desc: 'Clásica salteña pequeña de pollo con papas, arvejas, aceituna y juguito sazonado al estilo orureño.',
+                crustMain: '#f59e0b',
+                crustShade: '#b45309',
+                accentType: 'chicken'
+            },
+            {
+                id: 'pequena-carne',
+                name: 'Salteña Pequeña de Carne',
+                sizeLabel: 'Pequeña',
+                price: 7,
+                badge: 'Pequeña • 7 Bs',
+                desc: 'Salteña pequeña de carne de res picada con su toque tradicional, papa, aceituna y jugo bien sabroso.',
+                crustMain: '#ea580c',
+                crustShade: '#9a3412',
+                accentType: 'beef'
+            },
+            {
+                id: 'grande-pollo',
+                name: 'Salteña Grande Especial de Pollo',
+                sizeLabel: 'Grande Especial',
+                price: 10,
+                badge: 'Grande • 10 Bs',
+                desc: 'Tamaño grande especial con abundante pollo, huevo, aceituna, papa y jugo generoso en masa dorada.',
+                crustMain: '#fbbf24',
+                crustShade: '#b45309',
+                accentType: 'chicken'
+            },
+            {
+                id: 'grande-carne',
+                name: 'Salteña Grande Especial de Carne',
+                sizeLabel: 'Grande Especial',
+                price: 10,
+                badge: 'Grande • 10 Bs',
+                desc: 'Salteña grande especial de carne jugosa con receta tradicional de la casa y sabor irresistible.',
+                crustMain: '#f97316',
+                crustShade: '#7c2d12',
+                accentType: 'beef'
+            },
+            {
+                id: 'grande-fricasé',
+                name: 'Salteña Grande Especial de Fricasé',
+                sizeLabel: 'Grande Especial',
+                price: 10,
+                badge: 'Grande • 10 Bs',
+                desc: 'Inspirada en el tradicional fricasé boliviano con cerdo tierno, ají amarillo condimentado y chuño.',
+                crustMain: '#f59e0b',
+                crustShade: '#78350f',
+                accentType: 'fricasé'
+            },
+            {
+                id: 'grande-pique',
+                name: 'Salteña Grande Especial de Pique',
+                sizeLabel: 'Grande Especial',
+                price: 10,
+                badge: 'Grande • 10 Bs',
+                desc: 'Relleno potente estilo pique con carnes seleccionadas, papa y sazón intensa para quienes buscan más sabor.',
+                crustMain: '#ea580c',
+                crustShade: '#7f1d1d',
+                accentType: 'pique'
+            }
+        ];
+
+        let cart = [];
+        let currentSaltenaFilter = 'all';
+
+        window.switchTab = function(tabId) {
+            document.querySelectorAll('.tab-panel').forEach(panel => panel.classList.remove('active'));
+            document.querySelectorAll('.nav-tab-btn').forEach(btn => btn.classList.remove('nav-tab-active'));
+
+            const targetPanel = document.getElementById(`tab-${tabId}`);
+            const targetBtn = document.getElementById(`btn-tab-${tabId}`);
+            if (targetPanel) targetPanel.classList.add('active');
+            if (targetBtn) targetBtn.classList.add('nav-tab-active');
+
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        };
+
+        window.triggerHeroBurst = function(event) {
+            const wrapper = document.getElementById('hero-beaver-wrapper');
+            if (!wrapper) return;
+
+            const rect = wrapper.getBoundingClientRect();
+            const originX = event && event.clientX ? event.clientX - rect.left : rect.width / 2;
+            const originY = event && event.clientY ? event.clientY - rect.top : rect.height / 2;
+
+            const colors = ['#f97316', '#fbbf24', '#ea580c', '#9a3412', '#fef08a', '#dc2626'];
+            for (let i = 0; i < 18; i++) {
+                const dot = document.createElement('span');
+                const angle = (Math.PI * 2 * i) / 18 + (Math.random() * 0.3);
+                const distance = 65 + Math.random() * 75;
+                const tx = Math.cos(angle) * distance;
+                const ty = Math.sin(angle) * distance;
+
+                dot.className = 'sprinkle-burst absolute rounded-full';
+                dot.style.left = `${originX}px`;
+                dot.style.top = `${originY}px`;
+                dot.style.width = `${6 + Math.random() * 5}px`;
+                dot.style.height = `${6 + Math.random() * 5}px`;
+                dot.style.backgroundColor = colors[i % colors.length];
+                dot.style.setProperty('--tx', `${tx}px`);
+                dot.style.setProperty('--ty', `${ty}px`);
+
+                wrapper.appendChild(dot);
+                setTimeout(() => dot.remove(), 860);
+            }
+            showToast('¡LOS CASTORES: La vida es mejor con una salteña!');
+        };
+
+        function syncDeliveryFields(source) {
+            const fields = ['customer-name', 'delivery-type', 'delivery-address', 'payment-method', 'whatsapp-number'];
+            const target = source === 'contact' ? 'cart' : 'contact';
+            fields.forEach(field => {
+                const srcEl = document.getElementById(`${source}-${field}`);
+                const dstEl = document.getElementById(`${target}-${field}`);
+                if (srcEl && dstEl) {
+                    dstEl.value = srcEl.value;
+                }
+            });
+        }
+
+        function buildSaltenaArt(s) {
+            let extraBadge = '';
+            if (s.accentType === 'chicken') {
+                extraBadge = `<circle cx="118" cy="40" r="8" fill="#fef08a" stroke="#d97706" stroke-width="1.5"/>`;
+            } else if (s.accentType === 'beef') {
+                extraBadge = `<circle cx="118" cy="40" r="8" fill="#991b1b" stroke="#fca5a5" stroke-width="1.5"/>`;
+            } else if (s.accentType === 'fricasé') {
+                extraBadge = `<circle cx="118" cy="40" r="8" fill="#f59e0b" stroke="#78350f" stroke-width="1.5"/>`;
+            } else if (s.accentType === 'pique') {
+                extraBadge = `<path d="M114 45 Q122 36 125 31" fill="none" stroke="#dc2626" stroke-width="3" stroke-linecap="round"/>`;
+            }
+
+            return `
+                <svg viewBox="0 0 180 125" class="w-40 h-28 mx-auto">
+                    <defs>
+                        <linearGradient id="saltena-grad-${s.id}" x1="0" y1="0" x2="1" y2="1">
+                            <stop offset="0%" stop-color="#fef3c7"/>
+                            <stop offset="45%" stop-color="${s.crustMain}"/>
+                            <stop offset="100%" stop-color="${s.crustShade}"/>
+                        </linearGradient>
+                    </defs>
+                    <ellipse cx="90" cy="104" rx="48" ry="8" fill="#7c2d12" opacity="0.22"/>
+                    <path d="M36 82 Q90 32 144 82 Q139 102 90 102 Q41 102 36 82 Z" fill="url(#saltena-grad-${s.id})" stroke="#7c2d12" stroke-width="3"/>
+                    <path d="M48 83 Q90 60 132 83" fill="none" stroke="#fef9c3" stroke-width="3" stroke-linecap="round" opacity="0.85"/>
+                    <path d="M42 92 Q90 100 138 92" fill="none" stroke="#92400e" stroke-width="2" stroke-dasharray="6 5" stroke-linecap="round"/>
+                    ${extraBadge}
+                </svg>
+            `;
+        }
+
+        window.filterSaltenas = function(filterType, btnEl) {
+            currentSaltenaFilter = filterType;
+            document.querySelectorAll('.saltena-filter-btn').forEach(btn => {
+                btn.classList.remove('nav-tab-active');
+                btn.classList.add('bg-amber-100', 'text-cocoaText');
+            });
+            if (btnEl) {
+                btnEl.classList.remove('bg-amber-100', 'text-cocoaText');
+                btnEl.classList.add('nav-tab-active');
+            }
+            applySaltenaFilters();
+        };
+
+        window.applySaltenaFilters = function() {
+            const query = (document.getElementById('saltena-search-input')?.value || '').trim().toLowerCase();
+            const grid = document.getElementById('saltenas-grid');
+            if (!grid) return;
+
+            const filtered = saltenaCatalog.filter(item => {
+                const matchesSize =
+                    currentSaltenaFilter === 'all' ||
+                    (currentSaltenaFilter === 'pequena' && item.price === 7) ||
+                    (currentSaltenaFilter === 'grande' && item.price === 10);
+
+                const matchesQuery =
+                    !query ||
+                    item.name.toLowerCase().includes(query) ||
+                    item.desc.toLowerCase().includes(query) ||
+                    item.sizeLabel.toLowerCase().includes(query);
+
+                return matchesSize && matchesQuery;
+            });
+
+            if (filtered.length === 0) {
+                grid.innerHTML = `
+                    <div class="col-span-full castor-card rounded-3xl p-8 text-center space-y-2">
+                        <p class="font-heading font-bold text-xl text-cocoaText">No encontramos salteñas con ese filtro</p>
+                        <p class="text-xs text-stone-700">Prueba buscando "pollo", "carne", "fricasé" o "pique", o haz clic en "Todas".</p>
+                    </div>
+                `;
+                return;
+            }
+
+            grid.innerHTML = filtered.map(s => `
+                <div class="castor-card rounded-[2rem] p-5 flex flex-col justify-between space-y-4">
+                    <div class="space-y-3">
+                        <div class="h-32 rounded-2xl bg-gradient-to-b from-amber-100 to-orange-100 border border-orange-300 flex items-center justify-center relative">
+                            ${buildSaltenaArt(s)}
+                            <span class="absolute top-2.5 right-2.5 bg-orange-200 text-saltenaDeep border border-orange-400 text-[10px] font-extrabold px-2.5 py-0.5 rounded-full">
+                                ${s.badge}
+                            </span>
+                        </div>
+
+                        <div class="flex items-start justify-between gap-2">
+                            <h3 class="font-heading font-bold text-xl text-cocoaText leading-snug">${s.name}</h3>
+                            <span class="font-heading font-bold text-2xl text-saltenaDeep shrink-0">${s.price} Bs</span>
+                        </div>
+                        <p class="text-stone-700 text-xs leading-relaxed">${s.desc}</p>
+
+                        <div class="grid grid-cols-2 gap-2.5 pt-1">
+                            <div>
+                                <label class="block text-[11px] font-bold text-cocoaText mb-1">Cantidad</label>
+                                <select id="qty-${s.id}" class="custom-select w-full rounded-xl px-2.5 py-2 text-xs font-semibold">
+                                    <option value="1">1 unidad (${s.price} Bs)</option>
+                                    <option value="2">2 unidades (${s.price * 2} Bs)</option>
+                                    <option value="3">3 unidades (${s.price * 3} Bs)</option>
+                                    <option value="4">4 unidades (${s.price * 4} Bs)</option>
+                                    <option value="6">6 unidades (${s.price * 6} Bs)</option>
+                                    <option value="12">12 unidades (${s.price * 12} Bs)</option>
+                                </select>
+                            </div>
+
+                            <div>
+                                <label class="block text-[11px] font-bold text-cocoaText mb-1">Llajua / Picante</label>
+                                <select id="spice-${s.id}" class="custom-select w-full rounded-xl px-2.5 py-2 text-xs font-semibold">
+                                    <option value="Sin picante">Sin picante</option>
+                                    <option value="Poco picante">Poco picante</option>
+                                    <option value="Bien picante">Bien picante</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+
+                    <button type="button" onclick="addSaltenaCardToCart('${s.id}')" class="w-full btn-saltena py-3 rounded-xl font-bold text-xs flex items-center justify-center gap-2">
+                        <i class="fa-solid fa-cart-plus"></i>
+                        <span>Agregar al Carrito (${s.price} Bs c/u)</span>
+                    </button>
+                </div>
+            `).join('');
+        };
+
+        function renderSaltenas() {
+            applySaltenaFilters();
+        }
+
+        function updateBuilderOptions() {
+            const typeEl = document.getElementById('box-size-type');
+            const qtyEl = document.getElementById('box-quantity');
+            const totalEl = document.getElementById('box-total-preview');
+            const gridEl = document.getElementById('box-flavors-grid');
+            const labelEl = document.getElementById('box-flavors-label');
+
+            if (!typeEl || !qtyEl || !totalEl || !gridEl) return;
+
+            const isGrande = typeEl.value === 'grande';
+            const unitPrice = isGrande ? 10 : 7;
+            const qty = parseInt(qtyEl.value, 10);
+            totalEl.textContent = `${unitPrice * qty} Bs`;
+
+            const available = saltenaCatalog.filter(s => (isGrande ? s.price === 10 : s.price === 7));
+            const optionsHtml = available.map(s => `<option value="${s.name}">${s.name}</option>`).join('');
+
+            const slotCount = Math.min(3, qty);
+            const perSlot = Math.floor(qty / slotCount);
+            const remainder = qty % slotCount;
+
+            labelEl.textContent = `Distribuye tus ${qty} salteñas (${unitPrice} Bs c/u):`;
+
+            let html = '';
+            for (let i = 0; i < slotCount; i++) {
+                const countForSlot = perSlot + (i < remainder ? 1 : 0);
+                html += `
+                    <div class="bg-amber-50 border border-saltenaOrange/40 rounded-xl p-3 space-y-1.5">
+                        <label class="block text-[11px] font-extrabold text-cocoaText">Grupo ${i + 1}: ${countForSlot} unidad(es)</label>
+                        <select data-box-qty="${countForSlot}" class="box-flavor-select custom-select w-full rounded-xl px-3 py-2 text-xs font-semibold">
+                            ${optionsHtml}
+                        </select>
+                    </div>
+                `;
+            }
+            gridEl.innerHTML = html;
+
+            gridEl.querySelectorAll('.box-flavor-select').forEach((sel, idx) => {
+                sel.selectedIndex = idx % sel.options.length;
+            });
+        }
+
+        function addSaltenaCardToCart(saltenaId) {
+            const item = saltenaCatalog.find(s => s.id === saltenaId);
+            const qty = parseInt(document.getElementById(`qty-${saltenaId}`).value, 10);
+            const spice = document.getElementById(`spice-${saltenaId}`).value;
+            const totalItemPrice = item.price * qty;
+
+            cart.push({
+                title: `${item.name} x${qty}`,
+                details: `${item.price} Bs c/u • ${spice}`,
+                price: totalItemPrice
+            });
+
+            updateCartUI();
+            showToast(`${item.name} (x${qty}) agregado — ${totalItemPrice} Bs`);
+        }
+
+        function addCustomBoxToCart() {
+            const isGrande = document.getElementById('box-size-type').value === 'grande';
+            const unitPrice = isGrande ? 10 : 7;
+            const qty = parseInt(document.getElementById('box-quantity').value, 10);
+            const spice = document.getElementById('box-spice').value;
+            const totalPrice = unitPrice * qty;
+
+            const breakdown = Array.from(document.querySelectorAll('#box-flavors-grid .box-flavor-select')).map(sel => {
+                const u = sel.dataset.boxQty;
+                return `${u}x ${sel.value}`;
+            });
+
+            cart.push({
+                title: `Pedido Surtido (${qty} salteñas)`,
+                details: `${breakdown.join(' + ')} • ${spice}`,
+                price: totalPrice
+            });
+
+            updateCartUI();
+            showToast(`Pedido surtido de ${qty} salteñas agregado (${totalPrice} Bs)`);
+        }
+
+        function addDrinkToCart(name, unitPrice, qtySelectId) {
+            const qty = parseInt(document.getElementById(qtySelectId).value, 10);
+            const totalPrice = unitPrice * qty;
+
+            cart.push({
+                title: `${name} x${qty}`,
+                details: `${unitPrice} Bs c/u • Bien frío`,
+                price: totalPrice
+            });
+
+            updateCartUI();
+            showToast(`${name} (x${qty}) agregado — ${totalPrice} Bs`);
+        }
+
+        function addSodaToCart() {
+            const flavor = document.getElementById('soda-flavor').value;
+            const qty = parseInt(document.getElementById('soda-qty').value, 10);
+            const unitPrice = 6;
+            const totalPrice = unitPrice * qty;
+
+            cart.push({
+                title: `Gaseosa ${flavor} x${qty}`,
+                details: `${unitPrice} Bs c/u • Personal helada`,
+                price: totalPrice
+            });
+
+            updateCartUI();
+            showToast(`Gaseosa ${flavor} (x${qty}) agregada — ${totalPrice} Bs`);
+        }
+
+        function syncPromo2x1Price() {
+            const firstVal = document.getElementById('promo-2x1-first')?.value || 'Grande Especial de Pollo|10';
+            const qty = parseInt(document.getElementById('promo-2x1-qty')?.value || '1', 10);
+            const unitPromoPrice = parseInt(firstVal.split('|')[1] || '10', 10);
+            const total = unitPromoPrice * qty;
+
+            const badge = document.getElementById('promo-2x1-price-badge');
+            const btnLabel = document.getElementById('promo-2x1-btn-label');
+            if (badge) badge.textContent = `${total} Bs`;
+            if (btnLabel) btnLabel.textContent = `Agregar Promo 2x1 Festivos Oruro (${total} Bs)`;
+        }
+
+        function addPromo2x1ToCart() {
+            const firstRaw = document.getElementById('promo-2x1-first').value;
+            const [firstName, priceStr] = firstRaw.split('|');
+            const unitPromoPrice = parseInt(priceStr, 10);
+            const secondName = document.getElementById('promo-2x1-second').value;
+            const qty = parseInt(document.getElementById('promo-2x1-qty').value, 10);
+            const spice = document.getElementById('promo-2x1-spice').value;
+            const totalPrice = unitPromoPrice * qty;
+
+            cart.push({
+                title: `Promo 2x1 Festivos Oruro (x${qty} pack = ${qty * 2} salteñas)`,
+                details: `Paga 1 / Lleva 2: ${firstName} + ${secondName} • ${spice}`,
+                price: totalPrice
+            });
+
+            updateCartUI();
+            showToast(`Promo 2x1 Festivos Oruro agregada (${totalPrice} Bs)`);
+        }
+
+        function addPromo6ToCart() {
+            const f1 = document.getElementById('promo6-flavor-1').value;
+            const f2 = document.getElementById('promo6-flavor-2').value;
+            const f3 = document.getElementById('promo6-flavor-3').value;
+
+            cart.push({
+                title: `Caja de 6 Salteñas Especiales (2x ${f1}, 2x ${f2}, 2x ${f3})`,
+                details: 'Días Festivos Oruro • Precio especial (Antes 60 Bs)',
+                price: 55
+            });
+
+            updateCartUI();
+            showToast('Caja de 6 salteñas agregada (55 Bs)');
+        }
+
+        function removeFromCart(index) {
+            cart.splice(index, 1);
+            updateCartUI();
+        }
+
+        function updateCartUI() {
+            const badge = document.getElementById('cart-badge');
+            const container = document.getElementById('cart-items-container');
+            const totalEl = document.getElementById('cart-total-price');
+            const contactSummary = document.getElementById('contact-cart-summary');
+            const contactTotal = document.getElementById('contact-cart-total');
+
+            badge.textContent = cart.length;
+
+            if (cart.length === 0) {
+                container.innerHTML = `
+                    <div class="text-center py-12 space-y-3 text-stone-600">
+                        <i class="fa-solid fa-cart-shopping text-4xl text-saltenaOrange/60"></i>
+                        <p class="font-bold text-sm text-cocoaText">Tu carrito de compra está vacío</p>
+                        <p class="text-xs">Explora el catálogo o la promo 2x1 para añadir tus salteñas.</p>
+                    </div>
+                `;
+                totalEl.textContent = '0 Bs';
+
+                if (contactSummary) {
+                    contactSummary.innerHTML = `
+                        <div class="bg-amber-50 border border-saltenaOrange/40 rounded-2xl p-4 text-center space-y-1">
+                            <p class="font-bold text-sm text-cocoaText">Aún no has agregado salteñas a tu carrito</p>
+                            <p class="text-xs text-stone-700">Puedes ir a <strong>Catálogo y Sabores</strong>, elegir la <strong>Promo 2x1</strong> o enviar un mensaje directo por WhatsApp.</p>
+                        </div>
+                    `;
+                }
+                if (contactTotal) contactTotal.textContent = '0 Bs';
+                return;
+            }
+
+            let total = 0;
+            container.innerHTML = cart.map((item, idx) => {
+                total += item.price;
+                return `
+                    <div class="bg-amber-50 border border-saltenaOrange/45 rounded-2xl p-3.5 flex items-start justify-between gap-3">
+                        <div class="space-y-1">
+                            <h4 class="font-bold text-sm text-cocoaText">${item.title}</h4>
+                            <p class="text-[11px] text-stone-700">${item.details}</p>
+                            <span class="inline-block font-heading font-bold text-sm text-saltenaDeep">${item.price} Bs</span>
+                        </div>
+                        <button type="button" onclick="removeFromCart(${idx})" class="text-stone-500 hover:text-red-600 p-1.5 transition" title="Quitar">
+                            <i class="fa-solid fa-trash-can text-xs"></i>
+                        </button>
+                    </div>
+                `;
+            }).join('');
+
+            totalEl.textContent = `${total} Bs`;
+            if (contactTotal) contactTotal.textContent = `${total} Bs`;
+
+            if (contactSummary) {
+                contactSummary.innerHTML = cart.map((item, idx) => `
+                    <div class="bg-amber-50 border border-saltenaOrange/40 rounded-xl px-4 py-3 flex items-center justify-between gap-3">
+                        <div>
+                            <p class="font-bold text-xs sm:text-sm text-cocoaText">${idx + 1}. ${item.title}</p>
+                            <p class="text-[11px] text-stone-700">${item.details}</p>
+                        </div>
+                        <div class="flex items-center gap-3 shrink-0">
+                            <span class="font-heading font-bold text-base text-saltenaDeep">${item.price} Bs</span>
+                            <button type="button" onclick="removeFromCart(${idx})" class="text-stone-500 hover:text-red-600 p-1 transition" title="Quitar">
+                                <i class="fa-solid fa-trash-can text-xs"></i>
+                            </button>
+                        </div>
+                    </div>
+                `).join('');
+            }
+        }
+
+        function toggleCart(open) {
+            const backdrop = document.getElementById('cart-backdrop');
+            const drawer = document.getElementById('cart-drawer');
+            if (open) {
+                backdrop.classList.remove('hidden');
+                drawer.classList.remove('translate-x-full');
+            } else {
+                backdrop.classList.add('hidden');
+                drawer.classList.add('translate-x-full');
+            }
+        }
+
+        function showToast(msg) {
+            const toast = document.getElementById('toast-notification');
+            document.getElementById('toast-message').textContent = msg;
+            toast.classList.remove('translate-y-24', 'opacity-0');
+            clearTimeout(window.__toastTimer);
+            window.__toastTimer = setTimeout(() => {
+                toast.classList.add('translate-y-24', 'opacity-0');
+            }, 2600);
+        }
+
+        // Respaldo visual nítido del QR altoke cuando no se encuentra la imagen local en la vista previa
+        window.renderQrCastoresFallback = function(imgEl) {
+            imgEl.onerror = null;
+            const c = document.createElement('canvas');
+            c.width = 420;
+            c.height = 510;
+            const ctx = c.getContext('2d');
+
+            ctx.fillStyle = '#ffffff';
+            ctx.fillRect(0, 0, 420, 510);
+
+            // Encabezado altoke
+            ctx.fillStyle = '#ea580c';
+            ctx.font = 'bold 38px Fredoka, Inter, sans-serif';
+            ctx.textAlign = 'center';
+            ctx.fillText('altoke', 210, 54);
+
+            ctx.fillStyle = '#38bdf8';
+            ctx.beginPath();
+            ctx.arc(210, 68, 12, 0.15 * Math.PI, 0.85 * Math.PI);
+            ctx.lineWidth = 4;
+            ctx.strokeStyle = '#38bdf8';
+            ctx.stroke();
+
+            const qrX = 60, qrY = 88, qrSize = 296;
+            ctx.fillStyle = '#ffffff';
+            ctx.strokeStyle = '#e2e8f0';
+            ctx.lineWidth = 2;
+            ctx.fillRect(qrX - 10, qrY - 10, qrSize + 20, qrSize + 20);
+            ctx.strokeRect(qrX - 10, qrY - 10, qrSize + 20, qrSize + 20);
+
+            const cells = 25;
+            const cellSize = qrSize / cells;
+
+            function drawFinder(gx, gy) {
+                ctx.fillStyle = '#0f172a';
+                ctx.fillRect(qrX + gx * cellSize, qrY + gy * cellSize, 7 * cellSize, 7 * cellSize);
+                ctx.fillStyle = '#ffffff';
+                ctx.fillRect(qrX + (gx + 1) * cellSize, qrY + (gy + 1) * cellSize, 5 * cellSize, 5 * cellSize);
+                ctx.fillStyle = '#0f172a';
+                ctx.fillRect(qrX + (gx + 2) * cellSize, qrY + (gy + 2) * cellSize, 3 * cellSize, 3 * cellSize);
+            }
+
+            drawFinder(0, 0);
+            drawFinder(cells - 7, 0);
+            drawFinder(0, cells - 7);
+
+            for (let r = 0; r < cells; r++) {
+                for (let col = 0; col < cells; col++) {
+                    const inTopLeft = r < 8 && col < 8;
+                    const inTopRight = r < 8 && col >= cells - 8;
+                    const inBottomLeft = r >= cells - 8 && col < 8;
+                    const inCenter = r >= 9 && r <= 15 && col >= 9 && col <= 15;
+                    if (inTopLeft || inTopRight || inBottomLeft || inCenter) continue;
+
+                    const seed = (r * 29 + col * 19 + (r + col) * 5) % 11;
+                    if (seed < 6) {
+                        ctx.fillStyle = '#0f172a';
+                        ctx.fillRect(qrX + col * cellSize, qrY + r * cellSize, cellSize + 0.4, cellSize + 0.4);
+                    }
+                }
+            }
+
+            ctx.fillStyle = '#ffffff';
+            ctx.beginPath();
+            ctx.arc(210, qrY + qrSize / 2, 25, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.fillStyle = '#0f172a';
+            ctx.font = 'bold 34px Inter, sans-serif';
+            ctx.fillText('$', 210, qrY + qrSize / 2 + 12);
+
+            ctx.fillStyle = '#1e293b';
+            ctx.font = '600 17px Inter, sans-serif';
+            ctx.fillText('Válido hasta: 19 de noviembre de 2028', 210, 442);
+            ctx.fillStyle = '#475569';
+            ctx.font = 'bold 18px Inter, sans-serif';
+            ctx.fillText('CTA: 3796374-000-001', 210, 476);
+
+            imgEl.src = c.toDataURL('image/png');
+        };
+
+        // Respaldo fiel del Croquis de Ubicación de Los Castores (Calle Sta. Bárbara, Oruro)
+        window.renderCroquisCastoresFallback = function(imgEl) {
+            imgEl.onerror = null;
+            const c = document.createElement('canvas');
+            c.width = 960;
+            c.height = 720;
+            const ctx = c.getContext('2d');
+
+            ctx.fillStyle = '#f5efe2';
+            ctx.fillRect(0, 0, 960, 720);
+
+            function drawBlock(x, y, w, h, park = false) {
+                ctx.fillStyle = '#eadfc8';
+                ctx.strokeStyle = '#c9b796';
+                ctx.lineWidth = 2;
+                ctx.beginPath();
+                ctx.roundRect(x, y, w, h, 8);
+                ctx.fill();
+                ctx.stroke();
+
+                if (park) {
+                    ctx.fillStyle = '#4ade80';
+                    ctx.beginPath();
+                    ctx.arc(x + w * 0.72, y + h * 0.35, 13, 0, Math.PI * 2);
+                    ctx.fill();
+                }
+            }
+
+            drawBlock(35, 145, 130, 125, true);
+            drawBlock(195, 145, 155, 125);
+            drawBlock(380, 145, 155, 125, true);
+            drawBlock(35, 300, 130, 135);
+            drawBlock(195, 300, 155, 135);
+            drawBlock(380, 300, 155, 135);
+            drawBlock(35, 465, 130, 130, true);
+            drawBlock(195, 465, 155, 130);
+            drawBlock(380, 465, 155, 130);
+
+            // Calles
+            ctx.fillStyle = '#6b7280';
+            ctx.fillRect(165, 115, 30, 515);
+            ctx.fillRect(350, 115, 30, 515);
+            ctx.fillRect(535, 115, 30, 515);
+            ctx.fillRect(20, 130, 560, 22);
+            ctx.fillRect(20, 270, 560, 30);
+            ctx.fillRect(20, 435, 560, 30);
+            ctx.fillRect(20, 595, 560, 26);
+
+            ctx.fillStyle = '#ffffff';
+            ctx.font = 'bold 13px Inter, sans-serif';
+            ctx.fillText('Calle San Felipe', 240, 145);
+            ctx.fillText('C. Sta. Bárbara', 235, 290);
+            ctx.fillText('Claudina Thevenet', 174, 520);
+            ctx.fillText('Avenida Quintana', 544, 480);
+            ctx.fillText('Jaén', 440, 613);
+
+            // Pin de ubicación en C. Sta. Bárbara
+            ctx.fillStyle = '#dc2626';
+            ctx.beginPath();
+            ctx.arc(365, 265, 20, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.fillStyle = '#ffffff';
+            ctx.beginPath();
+            ctx.arc(365, 265, 8, 0, Math.PI * 2);
+            ctx.fill();
+
+            // Cartel superior izquierdo
+            ctx.fillStyle = '#e7c58b';
+            ctx.strokeStyle = '#7c2d12';
+            ctx.lineWidth = 3;
+            ctx.beginPath();
+            ctx.roundRect(24, 18, 330, 54, 12);
+            ctx.fill();
+            ctx.stroke();
+
+            ctx.fillStyle = '#431407';
+            ctx.font = 'bold 26px Fredoka, Inter, sans-serif';
+            ctx.fillText('CROQUIS DE UBICACIÓN', 40, 54);
+            ctx.font = 'bold 24px Fredoka, Inter, sans-serif';
+            ctx.fillText('Los Castores', 120, 96);
+
+            // Panel derecho
+            ctx.fillStyle = '#fde68a';
+            ctx.strokeStyle = '#b45309';
+            ctx.lineWidth = 2.5;
+            ctx.beginPath();
+            ctx.roundRect(625, 220, 305, 66, 16);
+            ctx.fill();
+            ctx.stroke();
+
+            ctx.fillStyle = '#270e05';
+            ctx.font = 'bold 18px Inter, sans-serif';
+            ctx.textAlign = 'center';
+            ctx.fillText('Calle Sta. Bárbara', 777, 248);
+            ctx.font = 'bold 14px Inter, sans-serif';
+            ctx.fillText('(entre C. Arce y Av. Quintana)', 777, 270);
+
+            ctx.fillStyle = '#ea580c';
+            ctx.font = 'bold 34px Fredoka, Inter, sans-serif';
+            ctx.fillText('Los Castores', 777, 155);
+            ctx.fillStyle = '#431407';
+            ctx.font = 'bold 16px Inter, sans-serif';
+            ctx.fillText('La vida es mejor con una salteña', 777, 185);
+
+            // Leyenda inferior izquierda
+            ctx.textAlign = 'left';
+            ctx.fillStyle = '#fffbeb';
+            ctx.strokeStyle = '#431407';
+            ctx.lineWidth = 2;
+            ctx.beginPath();
+            ctx.roundRect(24, 632, 230, 72, 10);
+            ctx.fill();
+            ctx.stroke();
+
+            ctx.fillStyle = '#270e05';
+            ctx.font = 'bold 12px Inter, sans-serif';
+            ctx.fillText('• Ubicación de LOS CASTORES', 36, 654);
+            ctx.fillText('• Calles • Manzanas • Parque', 36, 676);
+            ctx.fillText('• Salteñas Bolivianas — Oruro', 36, 696);
+
+            imgEl.src = c.toDataURL('image/png');
+        };
+
+        function copyAccountNumber() {
+            const tempInput = document.createElement('input');
+            tempInput.value = '3796374-000-001';
+            document.body.appendChild(tempInput);
+            tempInput.select();
+            try {
+                document.execCommand('copy');
+                showToast('Cuenta 3796374-000-001 copiada');
+            } catch (e) {
+                showToast('Cuenta: 3796374-000-001');
+            }
+            document.body.removeChild(tempInput);
+        }
+
+        function fillGeoLocation() {
+            if (!navigator.geolocation) {
+                showToast('Escribe tu dirección manualmente en el recuadro');
+                return;
+            }
+            showToast('Obteniendo ubicación GPS...');
+            navigator.geolocation.getCurrentPosition(
+                (pos) => {
+                    const lat = pos.coords.latitude.toFixed(6);
+                    const lng = pos.coords.longitude.toFixed(6);
+                    const mapsLink = `https://maps.google.com/?q=${lat},${lng}`;
+                    const cAddr = document.getElementById('contact-delivery-address');
+                    const dAddr = document.getElementById('cart-delivery-address');
+                    const text = `Mi ubicación GPS: ${mapsLink}`;
+                    if (cAddr) cAddr.value = text;
+                    if (dAddr) dAddr.value = text;
+                    showToast('Ubicación GPS añadida al envío');
+                },
+                () => {
+                    showToast('No se pudo obtener el GPS; escribe tu dirección manualmente');
+                },
+                { timeout: 6000 }
+            );
+        }
+
+        function sendDirectWhatsAppWithLocation(targetPhone) {
+            const selectedPhone = targetPhone || document.getElementById('contact-whatsapp-number')?.value || '59163662582';
+            const customerName = document.getElementById('contact-customer-name').value.trim() || 'Cliente';
+            const deliveryType = document.getElementById('contact-delivery-type').value;
+            const address = document.getElementById('contact-delivery-address').value.trim() || 'Por coordinar en Oruro';
+            const payment = document.getElementById('contact-payment-method').value;
+
+            const qrRequestLine = payment === 'Solicitar código QR por WhatsApp'
+                ? '\n• Solicitud especial: Por favor, envíenme el código QR para realizar el pago.'
+                : '';
+
+            const message = encodeURIComponent(
+                `¡Hola equipo de LOS CASTORES (Salteñas en Oruro)! Mucho gusto, les saluda ${customerName}.\n` +
+                `Quisiera coordinar un pedido con los siguientes datos:\n` +
+                `• Pedido / Titular del depósito o pago: ${customerName}\n` +
+                `• Modalidad: ${deliveryType}\n` +
+                `• Ubicación de envío: ${address}\n` +
+                `• Método de pago: ${payment}${qrRequestLine}\n\n` +
+                `¡Muchas gracias!`
+            );
+            showToast(`Abriendo WhatsApp +${selectedPhone}...`);
+            window.open(`https://wa.me/${selectedPhone}?text=${message}`, '_blank', 'noopener,noreferrer');
+        }
+
+        function sendSmartWhatsAppFromContact(targetPhone) {
+            if (cart.length > 0) {
+                sendOrderToWhatsApp(targetPhone);
+            } else {
+                sendDirectWhatsAppWithLocation(targetPhone);
+            }
+        }
+
+        function sendOrderToWhatsApp(targetPhone) {
+            if (cart.length === 0) {
+                showToast('Agrega al menos una salteña al carrito antes de enviar');
+                return;
+            }
+
+            const selectedPhone = targetPhone || document.getElementById('cart-whatsapp-number')?.value || '59163662582';
+            const customerName = document.getElementById('cart-customer-name').value.trim();
+            const deliveryType = document.getElementById('cart-delivery-type').value;
+            const address = document.getElementById('cart-delivery-address').value.trim();
+            const payment = document.getElementById('cart-payment-method').value;
+
+            if (!customerName) {
+                showToast('Ingresa el nombre del titular que deposita por QR o Efectivo');
+                document.getElementById('cart-customer-name').focus();
+                return;
+            }
+
+            if (deliveryType === 'Envío a domicilio' && !address) {
+                showToast('Escribe la ubicación/dirección para el envío');
+                document.getElementById('cart-delivery-address').focus();
+                return;
+            }
+
+            let total = 0;
+            const lines = cart.map((item, i) => {
+                total += item.price;
+                return `${i + 1}. ${item.title} (${item.details}) - ${item.price} Bs`;
+            });
+
+            const locationText = deliveryType === 'Recoger en tienda'
+                ? 'Recoger personalmente en tienda (Calle Sta. Bárbara entre C. Arce y Av. Quintana, Oruro)'
+                : address;
+
+            const qrRequestNote = payment === 'Solicitar código QR por WhatsApp'
+                ? '\n• Nota de pago: Por favor envíenme el código QR por este chat para realizar el depósito a nombre del titular indicado.'
+                : '';
+
+            const message = encodeURIComponent(
+                `¡Hola equipo de LOS CASTORES (Salteñas en Oruro)! Muy buenas, les saluda ${customerName}.\n` +
+                `Quisiera realizar el siguiente pedido:\n\n` +
+                `${lines.join('\n')}\n\n` +
+                `• Total a pagar: ${total} Bs\n` +
+                `• Titular del depósito / pago (QR o Efectivo): ${customerName}\n` +
+                `• Modalidad de entrega: ${deliveryType}\n` +
+                `• Ubicación de envío: ${locationText}\n` +
+                `• Método de pago: ${payment}${qrRequestNote}\n\n` +
+                `¡Quedo atento a su confirmación, muchas gracias!`
+            );
+
+            showToast(`Enviando pedido a WhatsApp +${selectedPhone}...`);
+            window.open(`https://wa.me/${selectedPhone}?text=${message}`, '_blank', 'noopener,noreferrer');
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            renderSaltenas();
+            updateBuilderOptions();
+            syncPromo2x1Price();
+            updateCartUI();
+        });
+    </script>
+</body>
+</html>
